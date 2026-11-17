@@ -33,76 +33,99 @@
   },
   {
     "source_id": "S02",
-    "title": "Tyre choices for final three 2026 races",
+    "title": "Tyre compounds selected for the final three races of the season",
     "publisher": "Pirelli",
     "url": "https://press.pirelli.com/tyre-compounds-selected-for-the-final-three-races-of-the-season/",
-    "published": "2026-11-13 (approx; verify on page)",
+    "published": "2026-11-13",
     "season": "2026",
     "accessed": "2026-11-17",
-    "kind": "官方公告",
-    "summary_zh": "Pirelli 公布拉斯維加斯、阿布達比 C3/C4/C5；卡達 C1/C2/C3。不同賽道的彎道負載與溫度影響配方。",
+    "kind": "官方新聞公告",
+    "summary_zh": "Pirelli 於 2026-11-13 正式公布 2026 賽季最後三站之配方選擇：卡達 Lusail 賽道因具備高速彎角與極高能量傳遞（特別在前軸），選用最硬配方組合 C1（Hard）、C2（Medium）、C3（Soft）；拉斯維加斯 Strip 街道賽道因夜間氣溫偏低且需讓輪胎迅速進入工作溫度，選用最軟配方組合 C3（Hard）、C4（Medium）、C5（Soft）；阿布達比 Yas Marina 亦選用最軟組合 C3/C4/C5 以平衡性能、磨耗與策略多樣性。C3 在卡達為軟胎、在拉斯維加斯為硬胎，印證配方標籤為分站相對硬度概念。",
     "terms": [
+      "Pirelli",
       "Compound selection",
-      "Qatar",
-      "Las Vegas",
-      "Abu Dhabi"
+      "Lusail (Qatar)",
+      "Las Vegas Strip",
+      "Yas Marina (Abu Dhabi)",
+      "Front axle load",
+      "Operating window"
     ],
     "key_points": [
-      "卡達選 C1、C2、C3，對應 Hard、Medium、Soft。",
-      "拉斯維加斯和阿布達比選 C3、C4、C5。",
-      "同樣的 C3 在卡達是 Soft，在拉斯維加斯則是 Hard。"
+      "卡達 Lusail 站選用 C1（Hard）、C2（Medium）、C3（Soft）；高速彎角負載極高，以最硬配方保護前軸結構。",
+      "拉斯維加斯街道賽道選用 C3（Hard）、C4（Medium）、C5（Soft）；因應夜間低溫與胎溫建立需求，以最軟配方增加機械抓地力。",
+      "阿布達比 Yas Marina 選用 C3（Hard）、C4（Medium）、C5（Soft）；平衡單圈表現、磨耗與多停策略空間。",
+      "C3 配方在卡達為 Soft，在拉斯維加斯與阿布達比則為 Hard，證明紅白黃輪胎標籤屬每站相對概念。",
+      "本公告僅限 2026 季末最後三站，不可推論為全賽季配置。"
     ],
-    "scope_warning": "僅涵蓋三站，不可擴寫成 2026 全賽季逐站配方表。",
-    "status": "verified_source_summary_not_fulltext",
-    "content_is_fulltext": false
+    "scope_warning": "僅涵蓋 2026 季末三站公告，不可擴寫成全賽季配方表；具體各隊磨耗仍受下壓力與即時賽道溫度影響。",
+    "status": "verified_official_press_notes",
+    "content_is_fulltext": false,
+    "local_note_path": "raw/notes/S02_research_notes.md"
   },
   {
     "source_id": "S03",
-    "title": "F1 slang explained: beginner guide",
+    "title": "F1 slang explained: A beginner's guide",
     "publisher": "Formula 1",
     "url": "https://www.formula1.com/en/latest/article/a-beginners-guide-to-f1-slang.1Pg6tvGZ2y7u4KAnc8WXGl",
-    "published": "2020-02-08",
+    "published": "2019-02-09 (updated 2020-02-08)",
     "season": "general / terminology",
     "accessed": "2026-11-17",
-    "kind": "官方術語解說",
-    "summary_zh": "說明 Undercut、Dirty Air、Graining 和 Blistering。2020 文章適合作為概念解說，不可引用為 2026 正式規則。",
+    "kind": "官方術語歷史解說",
+    "summary_zh": "F1 官方入門俚語解說：詳細界定 Undercut（提早進站利用新胎超越對手）、Blistering（內熱外冷致胎體內部爆裂成洞）、Graining（內冷外熱致胎面橡膠撕裂結塊降低抓地）、Flatspot（前輪抱死滑動磨平表面引發劇烈震動）、Falling off the cliff（輪胎性能斷崖式暴跌）、Marbles（過彎脫落之橡膠粒堆積線外降低抓地，但衝線後可黏附增重以防違規）、Dirty Air/Clean Air（前車渦流擾亂後車氣流減少下壓力 vs 開闊無阻氣流）、Bottoming（底板觸地噴發火花）。本來源未涵蓋 Overcut，亦未涵蓋 Safety Car 或 VSC。",
     "terms": [
       "Undercut",
-      "Dirty Air",
+      "Blistering",
       "Graining",
-      "Blistering"
+      "Flatspot",
+      "Falling off the cliff",
+      "Marbles",
+      "Dirty Air",
+      "Bottoming"
     ],
     "key_points": [
-      "Undercut 指車手提前進站，利用較新輪胎在競爭者進站前追回時間。",
-      "Dirty Air 是車輛尾流中的擾流，可能使後車空氣動力性能下降。",
-      "Graining 與 Blistering 都可能降低抓地力，但機制不同。"
+      "Undercut 為提早進站換新胎，藉單圈速度優勢於前車隨後進站時完成超越。",
+      "Blistering 為胎體內部過熱而表面較冷，內部橡膠爆開形成孔洞；Graining 則為胎體冷而表面熱，橡膠撕裂結塊黏附胎面降低抓地力。",
+      "Flatspot 為煞車抱死導致輪胎停止轉動沿賽道滑動磨平局部；Falling off the cliff 為輪胎性能短時間內斷崖式衰退。",
+      "Marbles 為輪胎脫落橡膠粒堆積線外，行經會喪失抓地，但衝線後可用於增重避免違規。",
+      "Dirty Air 破壞後車空氣動力效率並損失下壓力；Clean Air 則維持完整下壓力。",
+      "嚴格範圍查核：S03 未收錄 Overcut，亦未收錄 Safety Car 或 VSC；為 2019/2020 發布之術語介紹，不可直接用於 2026 技術規則判定。"
     ],
-    "scope_warning": "這是 2020 年發布的術語介紹，不應拿來判定 2026 年技術規則。",
-    "status": "verified_source_summary_not_fulltext",
-    "content_is_fulltext": false
+    "scope_warning": "為 2019/2020 官方術語歷史解說；不涵蓋 Overcut 與 Safety Car/VSC，不可引用為 2026 技術或運動規則。",
+    "status": "verified_official_article_notes",
+    "content_is_fulltext": false,
+    "local_note_path": "raw/notes/S03_research_notes.md"
   },
   {
     "source_id": "S04",
-    "title": "F1 Glossary U–Z",
+    "title": "F1 Glossary – the language of Formula 1 (U-Z)",
     "publisher": "Formula 1",
     "url": "https://www.formula1.com/en/latest/article/f1-glossary-u-z.5JSlDsnyvYmbK0TCjTs7KB",
-    "published": "undated",
-    "season": "general / terminology",
+    "published": "2026-02-06 (updated 2026-02-05)",
+    "season": "general / 2026 terminology",
     "accessed": "2026-11-17",
-    "kind": "官方術語表",
-    "summary_zh": "介紹 Undercut 與 VSC 等術語；VSC 下依規定降低速度，通常不像實體安全車那樣把車群直接壓縮成一團。",
+    "kind": "官方術語表 (U-Z)",
+    "summary_zh": "F1 官方 U–Z 術語辭典：收錄 Undercut（後車提早進站超切，前車通常次圈進站防守 cover off）、VSC（虛擬安全車：全場減速維持固定 Delta 時間差、不壓縮車距、無超車、可隨時重啟，不同於實體安全車）、Wear（零件磨損與輪胎表面損耗）、Wets（藍色全雨胎提供最高抓地但引發大量水霧）、Wheel Gun（維修區快速拆裝輪胎螺母之氣動工具）、Wheelbase（軸距，明確指出 2026 規則縮短軸距提升靈活性）、Unsafe Release（維修區非安全釋放違規處罰）。本來源未涵蓋 Overcut（屬 K–O 辭典），亦未定義 Blistering/Graining/Flatspot。",
     "terms": [
       "Undercut",
-      "Virtual Safety Car",
-      "VSC"
+      "Virtual Safety Car (VSC)",
+      "Unsafe Release",
+      "Wheel Gun",
+      "Wheelbase (2026 shortened)",
+      "Wear",
+      "Wets",
+      "Yellow Flag"
     ],
     "key_points": [
-      "VSC 透過規定時間差與減速要求控制車速，車輛一般維持相對位置。",
-      "實體 Safety Car 可能壓縮車群，改變進站機會與賽道位置。"
+      "Undercut 為提早換胎爭取超車優勢；領先車防守時常立即於下一圈進站以覆蓋（cover off）威脅。",
+      "VSC 透過嚴格目標時間差（delta time）維持場上既有相對間距，全程禁超，狀況排除可隨時撤除；與實體 Safety Car 壓縮車隊之運作機制有本質區別。",
+      "Wheelbase（軸距）條目明確確認 2026 年新技術規則縮短了軸距以增強車身敏捷度。",
+      "Unsafe Release（非安全釋放）規範車隊由維修區釋放賽車時若危及他人將受處罰；Wheel Gun 為氣動輪胎拆裝槍。",
+      "嚴格範圍查核：S04 僅收錄 U–Z 開頭術語，未收錄 Overcut（位於 S05 之 K–O 辭典），亦未定義 Blistering/Graining/Flatspot 等胎損概念。"
     ],
-    "scope_warning": "具體超車、進站與賽車管制方式以當年 FIA 規則和賽會指示為準。",
-    "status": "verified_source_summary_not_fulltext",
-    "content_is_fulltext": false
+    "scope_warning": "為官方概念術語辭典；不涵蓋 Overcut；VSC 具體微型區段時間計算與實體安全車完整條款仍以 FIA 最新運動規則為準。",
+    "status": "verified_official_article_notes",
+    "content_is_fulltext": false,
+    "local_note_path": "raw/notes/S04_research_notes.md"
   },
   {
     "source_id": "S05",

@@ -6,9 +6,9 @@
 
 ## 已匯入來源
 - [S01｜The beginner’s guide to F1 tyres](sources/S01.md) — Formula 1; 2026
-- [S02｜Tyre choices for final three 2026 races](sources/S02.md) — Pirelli; 2026
-- [S03｜F1 slang explained: beginner guide](sources/S03.md) — Formula 1; general / terminology
-- [S04｜F1 Glossary U–Z](sources/S04.md) — Formula 1; general / terminology
+- [S02｜Tyre compounds selected for the final three races of the season](sources/S02.md) — Pirelli; 2026
+- [S03｜F1 slang explained: A beginner's guide](sources/S03.md) — Formula 1; general / terminology
+- [S04｜F1 Glossary – the language of Formula 1 (U-Z)](sources/S04.md) — Formula 1; general / 2026 terminology
 - [S05｜F1 Glossary K–O](sources/S05.md) — Formula 1; general / 2026 terminology
 - [S06｜F1 2026 regulation terminology update](sources/S06.md) — Formula One Management; 2026
 - [S07｜FIA Formula One Championship regulation index](sources/S07.md) — FIA; 2026

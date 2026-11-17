@@ -1,19 +1,50 @@
-# S03 — F1 slang explained: beginner guide
+# S03 — F1 slang explained: A beginner's guide (研究筆記與查核紀錄)
 
-> Research notes; not source full text.
+> **版權與屬性聲明：** 本文依據專案《AGENTS.md》版權規範，為針對 Formula 1 官方入門術語解說之研究筆記、結構摘錄與查核紀錄，非未經授權之新聞全文轉載。
 
-Original URL: https://www.formula1.com/en/latest/article/a-beginners-guide-to-f1-slang.1Pg6tvGZ2y7u4KAnc8WXGl
-Publisher: Formula 1
-Applicable season: general / terminology
-Checked: 2026-11-17
+- **原始網址：** https://www.formula1.com/en/latest/article/a-beginners-guide-to-f1-slang.1Pg6tvGZ2y7u4KAnc8WXGl
+- **發布機構：** Formula 1 (Formula One World Championship Limited / FOM)
+- **原始發布時間 (datePublished)：** 2019-02-09T09:35:08.838Z
+- **最後修訂時間 (dateModified)：** 2020-02-08T00:00:00.000Z
+- **適用賽季：** General / 賽車術語歷史概念（發布於 2019/2020）
+- **查核確認日：** 2026-11-17
+- **連線與取得狀態：** HTTP 200 正常存取；JSON-LD 詮釋資料與頁面章節核實完成。
+- **全文狀態：** `content_is_fulltext: false`（依版權規範保留官方出處、結構摘錄、關鍵技術數據與自述研究筆記）
 
-## 摘要（自行重述）
-說明 Undercut、Dirty Air、Graining 和 Blistering。2020 文章適合作為概念解說，不可引用為 2026 正式規則。
+---
 
-## 查核重點
-- Undercut 指車手提前進站，利用較新輪胎在競爭者進站前追回時間。
-- Dirty Air 是車輛尾流中的擾流，可能使後車空氣動力性能下降。
-- Graining 與 Blistering 都可能降低抓地力，但機制不同。
+## 官方頁面術語定義與查核摘錄
 
-## 限制
-這是 2020 年發布的術語介紹，不應拿來判定 2026 年技術規則。
+### 1. 策略術語
+- **UNDERCUT（超切 / 提早進站策略）：**
+  - 定義：落後的車手因難以在賽道上超越前方對手，選擇「提早進站」換上全新輪胎，利用新胎抓地力產生的單圈速度優勢，在前方對手隨後進站時完成翻越超車。
+
+### 2. 輪胎損壞與狀態術語
+- **BLISTERING（起泡）：**
+  - 定義：輪胎溫度分布不均所致。當輪胎內部結構（carcass，胎體內層）過熱，而外部胎面（surface）相對較冷時，熱應力導致內部橡膠碎塊向外爆裂，在胎面上形成孔洞或凹坑，造成結構性損壞。
+- **GRAINING（顆粒化）：**
+  - 定義：與起泡相反的溫差機制。當輪胎內部胎體較冷，而表面胎面快速升溫時，輪胎過度形變（flex）導致表面橡膠被撕裂成小顆粒碎塊，並重新黏附在胎面上，大幅降低輪胎與路面的有效接觸面積及抓地力。
+- **FLATSPOT（胎面磨平 / 平斑）：**
+  - 定義：車手重踩煞車導致前輪抱死（front brakes locked），輪胎停止滾動並在賽道上直線滑動摩擦，將輪胎局部磨成平整斷面。產生平斑後會引發強烈震動並損失單圈速度，通常被迫提早換胎。
+- **FALLING OFF THE CLIFF（性能斷崖）：**
+  - 定義：輪胎在比賽過程中性能急遽、斷崖式下滑的臨界點，導致賽車瞬間失去競爭速度並被迫進站。
+- **MARBLES（橡膠球 / 脫落橡膠粒）：**
+  - 定義：賽車在過彎時從輪胎表面剝落的小橡膠塊，堆積在非行車線（off-line）兩側。比賽中若駛上橡膠碎屑會導致輪胎無法直接接觸路面而喪失抓地力；但在衝線後車手常刻意在減速圈駛過橡膠碎屑，使輪胎黏起橡膠增加賽車總重，避免賽後車檢重量不足違規。
+
+### 3. 車輛動力學與空氣動力學術語
+- **DIRTY AIR / CLEAN AIR（髒空氣 / 乾淨空氣）：**
+  - 定義：前車車尾產生的紊流渦流（vortices）會破壞後車翼片的氣流效率，降低後車下壓力（downforce），增加輪胎滑動與跟車難度（Dirty Air）；在開闊賽道無前車干擾時則擁有完整設計下壓力（Clean Air）。
+- **BOTTOMING（托底）：**
+  - 賽車底板撞擊賽道表面；自 2015 年起引入鈦合金摩擦塊（titanium skid blocks），觸地時會摩擦噴發火花。
+- **其他術語：**
+  - `OUTPERFORMING THE CAR`（超水準發揮）、`BACKMARKER`（慢車/被套圈車手）、`POLESITTER`（桿位車手）、`LIFT AND COAST`（收油滑行省油技術）、`BRAKE BIAS`（煞車前後分配比）、`DRS`（2011 導入之可調後翼）、`POWER UNIT`（含 ICE, TC, MGU-H, MGU-K, ES, CE 共 6 大元件）、`BOX`（進站呼叫，源自德語 Boxenstopp）、`GREEN TRACK`（缺乏橡膠附著之生澀賽道）、`TANKSLAPPER`（車尾劇烈擺動）、`OVERSTEER/UNDERSTEER`（轉向過度/轉向不足）。
+
+---
+
+## 嚴格範圍查核（來源未涵蓋項目確認）
+- **本來源未提及「Overcut」：** S03 僅收錄 Undercut，未涵蓋延後進站（Overcut）概念。
+- **本來源未提及「Safety Car」或「VSC」：** S03 完全未包含實體安全車或虛擬安全車之條目。
+- **不可引用為 2026 技術規則：** 本文發布於 2019/2020 年，所提及之動力單元（含 MGU-H）及 DRS 均屬舊技術規範架構，不可套用於 2026 年（2026 年取消 MGU-H，超車輔助改為電能 Overtake Mode 與前後 Active Aero）。
+
+## 使用限制與範圍警告 (Scope Warning)
+- 本文為官方歷史普及性術語解說，僅適合作為經典賽車物理與輪胎受損概念之定義來源，不具法規規範性效力。
