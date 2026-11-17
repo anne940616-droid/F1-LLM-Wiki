@@ -1,0 +1,213 @@
+[
+  {
+    "source_id": "S01",
+    "title": "The beginner’s guide to F1 tyres",
+    "publisher": "Formula 1",
+    "url": "https://www.formula1.com/en/latest/article/the-beginners-guide-to-formula-1-tyres.61SvF0Kfg29UR2SPhakDqd",
+    "published": "2023-04-09 (updated 2025-12-19)",
+    "season": "2026",
+    "accessed": "2026-11-17",
+    "kind": "官方入門教學與技術規格解說",
+    "summary_zh": "Pirelli 為 F1 獨家輪胎供應商至 2027 年底。2026 年新規則採用尺寸縮小的 18 吋輪胎（胎面寬度前輪減少 25mm、後輪減少 30mm；直徑前輪減少 15mm、後輪減少 10mm），並全系列獲 FSC 永續認證。2026 乾地配方為 C1 至 C5 五種，每站指定三種為 Hard（白）、Medium（黃）、Soft（紅）。標準賽週每位車手配置 13 套乾地胎、5 套半雨胎（Intermediate）與 2 套全雨胎（Full Wet），進入 Q3 保留額外 1 套軟胎，正賽乾地需使用至少兩種配方；摩納哥站額外提供 1 套全雨胎（共 3 套）。Sprint 週末乾地胎降為 12 套（2 硬、4 中、6 軟），雨胎總數升為 8 套（6 半雨、2 全雨）。",
+    "terms": [
+      "Pirelli",
+      "18-inch rims",
+      "C1–C5 Slick",
+      "Intermediate",
+      "Full Wet",
+      "Tyre allocation",
+      "Forest Stewardship Council (FSC)",
+      "Monaco wet allocation"
+    ],
+    "key_points": [
+      "Pirelli 獨家供應合約簽至 2027 賽季結束；為首家全系列賽車輪胎獲 FSC 森林管理委員會認證的製造商。",
+      "2026 輪胎維持 18 吋輪圈，但整體尺寸縮小：胎面寬度前輪 -25mm、後輪 -30mm；外徑前輪 -15mm、後輪 -10mm。",
+      "2026 乾地配方共 C1 至 C5 五種（不含 C6）；每站挑選 3 款，最高編號標紅（Soft）、中間標黃（Medium）、最低編號標白（Hard）。",
+      "標準賽週乾地胎 13 套（進 Q3 保留額外 1 套軟胎）、半雨胎 5 套、全雨胎 2 套；正賽乾地必須至少使用兩種不同乾地配方。摩納哥站全雨胎為 3 套。",
+      "Sprint 賽週乾地胎配置 12 套（2 套 Hard、4 套 Medium、6 套 Soft）；雨胎共 8 套（6 套 Intermediate、2 套 Full Wet）。"
+    ],
+    "scope_warning": "此文為 Formula 1 官方入門教學，依版權法規建立研究筆記而非全文備份；更細部之各節歸還時限、極限胎壓與外傾角參數仍以當期 FIA 技術規則與賽會文件為準。",
+    "status": "verified_official_article_notes",
+    "content_is_fulltext": false,
+    "local_note_path": "raw/notes/S01_research_notes.md"
+  },
+  {
+    "source_id": "S02",
+    "title": "Tyre choices for final three 2026 races",
+    "publisher": "Pirelli",
+    "url": "https://press.pirelli.com/tyre-compounds-selected-for-the-final-three-races-of-the-season/",
+    "published": "2026-11-13 (approx; verify on page)",
+    "season": "2026",
+    "accessed": "2026-11-17",
+    "kind": "官方公告",
+    "summary_zh": "Pirelli 公布拉斯維加斯、阿布達比 C3/C4/C5；卡達 C1/C2/C3。不同賽道的彎道負載與溫度影響配方。",
+    "terms": [
+      "Compound selection",
+      "Qatar",
+      "Las Vegas",
+      "Abu Dhabi"
+    ],
+    "key_points": [
+      "卡達選 C1、C2、C3，對應 Hard、Medium、Soft。",
+      "拉斯維加斯和阿布達比選 C3、C4、C5。",
+      "同樣的 C3 在卡達是 Soft，在拉斯維加斯則是 Hard。"
+    ],
+    "scope_warning": "僅涵蓋三站，不可擴寫成 2026 全賽季逐站配方表。",
+    "status": "verified_source_summary_not_fulltext",
+    "content_is_fulltext": false
+  },
+  {
+    "source_id": "S03",
+    "title": "F1 slang explained: beginner guide",
+    "publisher": "Formula 1",
+    "url": "https://www.formula1.com/en/latest/article/a-beginners-guide-to-f1-slang.1Pg6tvGZ2y7u4KAnc8WXGl",
+    "published": "2020-02-08",
+    "season": "general / terminology",
+    "accessed": "2026-11-17",
+    "kind": "官方術語解說",
+    "summary_zh": "說明 Undercut、Dirty Air、Graining 和 Blistering。2020 文章適合作為概念解說，不可引用為 2026 正式規則。",
+    "terms": [
+      "Undercut",
+      "Dirty Air",
+      "Graining",
+      "Blistering"
+    ],
+    "key_points": [
+      "Undercut 指車手提前進站，利用較新輪胎在競爭者進站前追回時間。",
+      "Dirty Air 是車輛尾流中的擾流，可能使後車空氣動力性能下降。",
+      "Graining 與 Blistering 都可能降低抓地力，但機制不同。"
+    ],
+    "scope_warning": "這是 2020 年發布的術語介紹，不應拿來判定 2026 年技術規則。",
+    "status": "verified_source_summary_not_fulltext",
+    "content_is_fulltext": false
+  },
+  {
+    "source_id": "S04",
+    "title": "F1 Glossary U–Z",
+    "publisher": "Formula 1",
+    "url": "https://www.formula1.com/en/latest/article/f1-glossary-u-z.5JSlDsnyvYmbK0TCjTs7KB",
+    "published": "undated",
+    "season": "general / terminology",
+    "accessed": "2026-11-17",
+    "kind": "官方術語表",
+    "summary_zh": "介紹 Undercut 與 VSC 等術語；VSC 下依規定降低速度，通常不像實體安全車那樣把車群直接壓縮成一團。",
+    "terms": [
+      "Undercut",
+      "Virtual Safety Car",
+      "VSC"
+    ],
+    "key_points": [
+      "VSC 透過規定時間差與減速要求控制車速，車輛一般維持相對位置。",
+      "實體 Safety Car 可能壓縮車群，改變進站機會與賽道位置。"
+    ],
+    "scope_warning": "具體超車、進站與賽車管制方式以當年 FIA 規則和賽會指示為準。",
+    "status": "verified_source_summary_not_fulltext",
+    "content_is_fulltext": false
+  },
+  {
+    "source_id": "S05",
+    "title": "F1 Glossary K–O",
+    "publisher": "Formula 1",
+    "url": "https://www.formula1.com/en/latest/article/f1-glossary-k-o.6g2hrWHA2pyxbXoe8FT9Db",
+    "published": "undated",
+    "season": "general / 2026 terminology",
+    "accessed": "2026-11-17",
+    "kind": "官方術語表",
+    "summary_zh": "涵蓋 Overcut 與 2026 Overtake Mode：Overcut 延後進站；Overtake Mode 以能量管理協助超車，不能與過往 DRS 混淆。",
+    "terms": [
+      "Overcut",
+      "Overtake Mode",
+      "ERS"
+    ],
+    "key_points": [
+      "Overcut 指延後進站，希望在前方對手先換胎後趁空檔爭取優勢。",
+      "Overtake Mode 為 2026 年的超車輔助能量機制，與傳統 DRS 不是相同的技術。"
+    ],
+    "scope_warning": "術語表只作概念整理，啟用條件與細節要以 FIA 當期文件核對。",
+    "status": "verified_source_summary_not_fulltext",
+    "content_is_fulltext": false
+  },
+  {
+    "source_id": "S06",
+    "title": "F1 2026 regulation terminology update",
+    "publisher": "Formula One Management",
+    "url": "https://corp.formula1.com/f1-2026-regulations-terminology-update/",
+    "published": "2025-12 / verify",
+    "season": "2026",
+    "accessed": "2026-11-17",
+    "kind": "官方術語公告",
+    "summary_zh": "分別界定 Overtake Mode、Boost Mode、Active Aero、Recharge。2026 超車輔助偏向電能釋放，主動空力則是前後翼角度的調整。",
+    "terms": [
+      "Overtake Mode",
+      "Boost Mode",
+      "Active Aero",
+      "Recharge"
+    ],
+    "key_points": [
+      "Overtake Mode 用來協助符合條件的後車超越前車。",
+      "Boost Mode 與 Active Aero 是不同子系統；前者關於能量輸出，後者關於可調整翼片。",
+      "2026 概念教學應避免將三者統稱為 DRS。"
+    ],
+    "scope_warning": "正式操作條件與限制仍需以 FIA 2026 最新規則為準。",
+    "status": "verified_source_summary_not_fulltext",
+    "content_is_fulltext": false
+  },
+  {
+    "source_id": "S07",
+    "title": "FIA Formula One Championship regulation index",
+    "publisher": "FIA",
+    "url": "https://www.fia.com/regulation/category/110",
+    "published": "rolling index (checked 2026-11-17)",
+    "season": "2026",
+    "accessed": "2026-11-17",
+    "kind": "正式規則版本索引",
+    "summary_zh": "FIA 網頁列出 2026 Section B Sporting Issue 09（2026-10-01）與 Section C Technical Issue 21（2026-10-19）。本次只建立最新文件版本索引，尚未逐條閱讀規則 PDF。",
+    "terms": [
+      "FIA",
+      "Sporting Regulations",
+      "Technical Regulations",
+      "Issue 09",
+      "Issue 21"
+    ],
+    "key_points": [
+      "2026 Section B Sporting 規則最新版索引指向 Issue 09。",
+      "2026 Section C Technical 規則最新版索引指向 Issue 21。",
+      "不能以舊 Issue 05 或舊年規則取代新版的規範性結論。"
+    ],
+    "scope_warning": "僅核對規則目錄版本，尚未逐項核對 PDF 條款；所有條文級主張暫列待查。",
+    "status": "verified_source_summary_not_fulltext",
+    "content_is_fulltext": false
+  },
+  {
+    "source_id": "S08",
+    "title": "The beginner’s guide to the F1 Sprint",
+    "publisher": "Formula 1",
+    "url": "https://www.formula1.com/en/latest/article/the-beginners-guide-to-the-f1-sprint.55yJBEiF7vYkZEwSV9lZJ9",
+    "published": "2024-02-07 (updated 2025-12-21)",
+    "season": "2026",
+    "accessed": "2026-11-17",
+    "kind": "官方賽制指南",
+    "summary_zh": "2026 賽季共有 6 站 Sprint 賽事（中國、邁阿密、銀石、蒙特婁、贊德福特、新加坡；其中蒙特婁、贊德福特與新加坡為首度舉辦）。Sprint 賽程為 100 公里（約正賽三分之一、30 分鐘），無強制進站。前八名依序給予 8、7、6、5、4、3、2、1 分。週末賽程為：週五 FP1 與 Sprint Qualifying（SQ1 12 分鐘/中性胎、SQ2 10 分鐘/中性胎、SQ3 8 分鐘/軟胎；2026 年 22 車參賽，SQ1 與 SQ2 各淘汰最慢 6 車）；週六先舉行 Sprint 正賽，下午進行 Grand Prix 排位賽；週日 Grand Prix 正賽。Sprint 為獨立賽事不決定大獎賽起跑順位，但未執行的罰退會延續至週日，重大碰撞若更換底盤須於大獎賽自維修區起跑；且僅 1 節自由練習大幅增加車輛調校風險。",
+    "terms": [
+      "Sprint",
+      "Sprint Qualifying",
+      "SQ1/SQ2/SQ3",
+      "100km distance",
+      "Championship points (8-1)",
+      "Parc Fermé & Chassis replacement",
+      "Single Free Practice"
+    ],
+    "key_points": [
+      "2026 年舉辦 6 場 Sprint：中國、邁阿密、銀石，以及首度舉辦的蒙特婁、贊德福特與新加坡。",
+      "Sprint 正賽距離 100 公里（約 30 分鐘），不強制進站換胎；前八名完賽依序獲得 8、7、6、5、4、3、2、1 分。",
+      "Sprint Qualifying 於週五舉行，分為 SQ1（12 分鐘，強制中性胎）、SQ2（10 分鐘，強制中性胎）、SQ3（8 分鐘，強制軟胎）。",
+      "2026 年擴大至 22 輛賽車參賽，SQ1 淘汰第 17–22 名（6 輛）、SQ2 淘汰第 11–16 名（6 輛），前 10 名進入 SQ3 爭奪竿位。",
+      "Sprint 成績不影響週日大獎賽起跑順位，但若有未執行的罰則將延續至大獎賽；因碰撞損壞而更換底盤者，週日大獎賽須自維修區起跑。",
+      "賽週末僅有週五 1 小時 FP1 練習（傳統為 3 節共 3 小時），車隊無法徹夜在工廠透過模擬器與大量感測器調整設定，調校風險與意外性顯著增加。"
+    ],
+    "scope_warning": "此文為 Formula 1 官方入門指南，依版權法規建立研究筆記而非全文備份；特殊天候輪胎選擇彈性、具體 Parc Fermé 條款與申訴規範仍以 FIA 2026 Sporting Regulations 為準。",
+    "status": "verified_official_article_notes",
+    "content_is_fulltext": false,
+    "local_note_path": "raw/notes/S08_research_notes.md"
+  }
+]

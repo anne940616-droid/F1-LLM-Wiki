@@ -1,0 +1,53 @@
+# 49 個後續擴充主題（待逐題來源查核）
+
+以下是需求訪談前選定的研究範圍；列入 backlog 不代表已 ingest 或驗證完整內容。
+
+- 01. [Tyres] Graining、Blistering、Flat Spot
+- 02. [Tyres] 輪胎磨耗與性能斷崖 Tyre Cliff
+- 03. [Tyres] 各站輪胎配置與配額
+- 04. [Tyres] 2026 輪胎技術規則
+- 05. [Strategy] 紅旗與重啟策略
+- 06. [Strategy] One-stop / Two-stop / Three-stop
+- 07. [Strategy] Dirty Air 與跟車影響
+- 08. [Strategy] Safety Car / VSC 的策略機會
+- 09. [Strategy] Track Position 賽道位置
+- 10. [Rules] 黃旗、紅旗、藍旗等旗號
+- 11. [Rules] 積分制度與年度冠軍
+- 12. [Rules] 2026 年主要規則變更
+- 13. [Rules] 排位賽與 Sprint 規則
+- 14. [Technology] Front Wing / Rear Wing / Floor
+- 15. [Technology] 空氣動力學與下壓力
+- 16. [Drivers] 2026 年 11 支車隊、22 位車手
+- 17. [Drivers] 車手駕駛風格差異
+- 18. [Drivers] 隊友之間的比較
+- 19. [Drivers] 車手背景與職涯成績
+- 20. [Circuits] 街道賽與永久賽道
+- 21. [Circuits] 各條賽道的特色與彎道
+- 22. [Circuits] 氣溫、海拔與天氣影響
+- 23. [Circuits] 經典賽事與重要歷史事件
+- 24. [Circuits] 進站時間損失比較
+- 25. [Circuits] 輪胎負載與賽道路面
+- 26. [Data] Lap Time 單圈時間分析
+- 27. [Data] Sector Time 分段速度
+- 28. [Data] Telemetry 遙測數據
+- 29. [Data] 車手排位賽與正賽比較
+- 30. [Data] 輪胎衰退曲線
+- 31. [Data] 進站時間與排名變化
+- 32. [Data] 預測比賽結果的基本模型
+- 33. [Data] FastF1 與 Python 資料視覺化
+- 34. [Simulation] 調整進站圈數
+- 35. [Simulation] 選擇起跑輪胎
+- 36. [Simulation] 模擬 Safety Car
+- 37. [Simulation] 模擬下雨與換雨胎
+- 38. [Simulation] 加入輪胎退化模型
+- 39. [Simulation] 加入對手車陣與超車難度
+- 40. [Business] 車隊贊助與品牌合作
+- 41. [Business] 預算上限 Cost Cap
+- 42. [Business] 品牌行銷與粉絲經濟
+- 43. [Business] 賽事主辦權與經濟效益
+- 44. [Business] 車隊估值與投資
+- 45. [Business] F1 商業模式與收入來源
+- 46. [History] F1 歷史與時代演變
+- 47. [History] 歷代世界冠軍
+- 48. [History] 重大安全改革
+- 49. [History] 女性在 F1 與賽車運動中的角色

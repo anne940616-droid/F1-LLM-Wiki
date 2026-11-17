@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-17T11:00:35",
+  "checks": {
+    "at_least_five_source_notes": true,
+    "source_urls_https": true,
+    "source_has_scope_and_status": true,
+    "source_files_exist": true,
+    "source_index_exists": true,
+    "topics_have_source_links": true,
+    "agents_md_present": true,
+    "ingest_log_present": true
+  },
+  "passed": 8,
+  "total": 8,
+  "note": "只有本地靜態檢查已執行。未宣稱已完成瀏覽器、手機或獨立 AI 審查。"
+}
