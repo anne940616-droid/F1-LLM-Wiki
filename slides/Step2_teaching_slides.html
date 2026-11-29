@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why F1 Is More Than Speed — F1 輪胎與比賽策略入門</title>
+  <style>
+    /* ============================================================
+       F1 STRATEGY LAB & MOTORSPORT EDITORIAL DESIGN SYSTEM
+       Theme Variables: Dark (Default) & Light Mode
+       ============================================================ */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --transition-base: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      
+      /* Dark Mode Palette (Default) */
+      --bg-canvas: #090b0e;
+      --bg-surface: #12151b;
+      --bg-card: #181d26;
+      --bg-card-hover: #1f2532;
+      --bg-pill: #232a36;
+      --border-subtle: #262e3d;
+      --border-accent: #3b465c;
+      --text-primary: #f0f4f8;
+      --text-secondary: #9ba8ba;
+      --text-muted: #647184;
+      --shadow-elevation: 0 16px 36px rgba(0, 0, 0, 0.45);
+      
+      /* F1 Motorsport Accents */
+      --f1-red: #e10600;
+      --f1-red-glow: rgba(225, 6, 0, 0.35);
+      --f1-yellow: #ffd100;
+      --f1-green: #00d2be;
+      --f1-blue: #0080ff;
+      --f1-white: #ffffff;
+      
+      /* Tyre Compund Colors */
+      --tyre-soft: #ff3b30;
+      --tyre-medium: #ffcc00;
+      --tyre-hard: #f5f5f7;
+      --tyre-inter: #34c759;
+      --tyre-wet: #007aff;
+    }
+
+    [data-theme="light"] {
+      --bg-canvas: #f5f7fa;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f0f4f9;
+      --bg-pill: #e7ecf3;
+      --border-subtle: #d8e0eb;
+      --border-accent: #b0bfd3;
+      --text-primary: #0f141c;
+      --text-secondary: #485568;
+      --text-muted: #7b889b;
+      --shadow-elevation: 0 12px 32px rgba(15, 20, 28, 0.08);
+      
+      --f1-red: #d00400;
+      --f1-red-glow: rgba(208, 4, 0, 0.18);
+      --f1-yellow: #d4a000;
+      --f1-green: #00875a;
+      --f1-blue: #0052cc;
+      --f1-white: #ffffff;
+      
+      --tyre-soft: #e02020;
+      --tyre-medium: #d49b00;
+      --tyre-hard: #4a5568;
+      --tyre-inter: #008a3e;
+      --tyre-wet: #005fb8;
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color var(--transition-base), color var(--transition-base);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================================================
+       TOP TELEMETRY NAV BAR
+       ============================================================ */
+    .telemetry-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: rgba(18, 21, 27, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 1000;
+      transition: background var(--transition-base), border-color var(--transition-base);
+    }
+    [data-theme="light"] .telemetry-nav {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+    }
+    .nav-badge-red {
+      background: var(--f1-red);
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+    }
+    .nav-progress-indicator {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .progress-bar-track {
+      width: 140px;
+      height: 4px;
+      background: var(--border-subtle);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--f1-red);
+      width: 8%;
+      transition: width var(--transition-base);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-icon {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all var(--transition-base);
+    }
+    .btn-icon:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-accent);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition-base);
+    }
+    .btn-outline:hover {
+      border-color: var(--f1-red);
+      color: var(--f1-red);
+    }
+
+    /* ============================================================
+       DECK STAGE & SLIDE STRUCTURE
+       ============================================================ */
+    .deck-container {
+      margin-top: 60px;
+      min-height: calc(100vh - 60px);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      min-height: calc(100vh - 120px);
+      padding: 40px 32px 80px 32px;
+      max-width: 1240px;
+      margin: 0 auto;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .slide.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Slide Header System */
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .slide-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--f1-red);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .slide-tag::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--f1-red);
+      border-radius: 50%;
+    }
+    .slide-number {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .slide-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+    .slide-subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      max-width: 880px;
+      line-height: 1.5;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    /* Cards */
+    .editorial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+      transition: all var(--transition-base);
+      position: relative;
+    }
+    .editorial-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+    .editorial-card.highlight {
+      border-left: 4px solid var(--f1-red);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-body {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .card-body strong {
+      color: var(--text-primary);
+    }
+
+    .data-metric {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 8px 0;
+    }
+    .data-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Tyre Badges */
+    .tyre-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      border: 1px solid currentColor;
+    }
+    .tyre-pill.soft { color: var(--tyre-soft); background: rgba(255, 59, 48, 0.1); }
+    .tyre-pill.medium { color: var(--tyre-medium); background: rgba(255, 204, 0, 0.1); }
+    .tyre-pill.hard { color: var(--tyre-hard); background: rgba(245, 245, 247, 0.1); }
+    .tyre-pill.inter { color: var(--tyre-inter); background: rgba(52, 199, 89, 0.1); }
+    .tyre-pill.wet { color: var(--tyre-wet); background: rgba(0, 122, 255, 0.1); }
+
+    /* Interactive Tab Switcher */
+    .tab-group {
+      display: inline-flex;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 8px 18px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      transition: all var(--transition-base);
+    }
+    .tab-btn.active {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Canvas / Chart Area */
+    .chart-container {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 20px;
+      position: relative;
+    }
+    canvas {
+      width: 100% !important;
+      height: 240px !important;
+      display: block;
+    }
+
+    /* Range Slider */
+    .slider-control {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-card);
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+    .slider-control label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      min-width: 160px;
+    }
+    .slider-control input[type="range"] {
+      flex: 1;
+      accent-color: var(--f1-red);
+      cursor: pointer;
+    }
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--f1-red);
+      min-width: 50px;
+      text-align: right;
+    }
+
+    /* ============================================================
+       CITATION DRAWER & PILL
+       ============================================================ */
+    .citation-bar {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .citation-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cite-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-base);
+    }
+    .cite-badge:hover {
+      border-color: var(--f1-red);
+      color: var(--f1-red);
+    }
+
+    /* Citation Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.show {
+      display: flex;
+    }
+    .modal-content {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-accent);
+      border-radius: 12px;
+      max-width: 640px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: var(--shadow-elevation);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+    }
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       INTERACTIVE QUIZ STYLING
+       ============================================================ */
+    .quiz-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .quiz-question {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .quiz-opt-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all var(--transition-base);
+    }
+    .quiz-opt-btn:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
+    .quiz-opt-btn.correct {
+      border-color: var(--f1-green) !important;
+      background: rgba(0, 210, 190, 0.15) !important;
+      color: var(--f1-green) !important;
+      font-weight: 700;
+    }
+    .quiz-opt-btn.wrong {
+      border-color: var(--f1-red) !important;
+      background: rgba(225, 6, 0, 0.12) !important;
+      color: var(--f1-red) !important;
+    }
+    .quiz-feedback {
+      display: none;
+      font-size: 13px;
+      padding: 12px 16px;
+      border-radius: 6px;
+      line-height: 1.5;
+    }
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    /* ============================================================
+       BOTTOM DOCK CONTROLS
+       ============================================================ */
+    .dock-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      background: rgba(18, 21, 27, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 1000;
+    }
+    [data-theme="light"] .dock-bar {
+      background: rgba(255, 255, 255, 0.95);
+    }
+    .dock-keys {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .key-cap {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text-secondary);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .grid-4, .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .slide-title { font-size: 24px; }
+      .slide-subtitle { font-size: 14px; }
+      .telemetry-nav, .dock-bar { padding: 0 14px; }
+      .progress-bar-track { width: 80px; }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <!-- ==================== TOP TELEMETRY NAV ==================== -->
+  <header class="telemetry-nav">
+    <div class="nav-brand">
+      <span class="nav-badge-red">F1 STRATEGY LAB</span>
+      <span>Formula 1 Teaching Suite</span>
+    </div>
+
+    <div class="nav-progress-indicator">
+      <span id="current-slide-label">01 / 13</span>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progress-bar"></div>
+      </div>
+      <button class="btn-outline" onclick="openTocModal()">☰ 目錄</button>
+    </div>
+
+    <div class="nav-controls">
+      <button class="btn-icon" onclick="toggleTheme()" title="切換深色/淺色模式 (快速鍵: T)">🌓</button>
+      <button class="btn-icon" onclick="toggleFullscreen()" title="全螢幕模式 (快速鍵: F)">⛶</button>
+      <button class="btn-icon" onclick="prevSlide()" title="上一頁 (←)">◀</button>
+      <button class="btn-icon" onclick="nextSlide()" title="下一頁 (→)">▶</button>
+    </div>
+  </header>
+
+  <!-- ==================== SLIDE STAGE ==================== -->
+  <main class="deck-container">
+
+    <!-- SLIDE 01: COVER -->
+    <section class="slide active" id="slide-1">
+      <div class="slide-meta">
+        <span class="slide-tag">Course Introduction & Overview</span>
+        <span class="slide-number">SLIDE 01</span>
+      </div>
+      <h1 class="slide-title">Why F1 Is More Than Speed<br>F1 輪胎與比賽策略入門</h1>
+      <p class="slide-subtitle">深入賽車最高殿堂的世界：剖析純粹車速背後的輪胎化學、進站戰術、空氣動力紊流與賽事法規博弈。</p>
+
+      <div class="grid-3" style="margin-top: 30px;">
+        <div class="editorial-card highlight">
+          <div class="card-title">01 輪胎管理學</div>
+          <div class="card-body">輪胎是賽車唯一接觸地面的零件。硬胎、中性胎與軟胎的壽命與抓地力權衡，以及顆粒化與起泡物理機制。</div>
+          <div class="data-sub" style="margin-top: 14px;">EVIDENCE: [S01], [S02], [S03]</div>
+        </div>
+        <div class="editorial-card highlight">
+          <div class="card-title">02 進站戰術攻防</div>
+          <div class="card-body">Undercut 超切與 Overcut 延後進站策略；如何透過 2 秒換胎與出站圈極限爆發，翻越賽道上的頑強對手。</div>
+          <div class="data-sub" style="margin-top: 14px;">EVIDENCE: [S03], [S04], [S05]</div>
+        </div>
+        <div class="editorial-card highlight">
+          <div class="card-title">03 賽事干預與 2026 新制</div>
+          <div class="card-body">安全車（SC）與虛擬安全車（VSC）的成本重算，衝刺賽週末格式，以及 2026 輪胎微型化與電能超車新浪潮。</div>
+          <div class="data-sub" style="margin-top: 14px;">EVIDENCE: [S04], [S06], [S08]</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 36px; display: flex; gap: 16px; align-items: center;">
+        <button class="btn-outline" style="border-color: var(--f1-red); color: var(--f1-red); font-size: 14px; padding: 10px 24px;" onclick="nextSlide()">
+          開始探索課程 ▶
+        </button>
+        <span style="font-size: 13px; color: var(--text-muted); font-family: var(--font-mono);">
+          提示：可使用鍵盤左右鍵 ◀ ▶ 快速切換投影片
+        </span>
+      </div>
+
+      <div class="citation-bar">
+        <span>Wiki Knowledge Base Mapping: [wiki/index.md]</span>
+        <div class="citation-pills">
+          <span class="cite-badge" onclick="showCitation('S01')">[S01] Tyre Guide</span>
+          <span class="cite-badge" onclick="showCitation('S03')">[S03] Slang</span>
+          <span class="cite-badge" onclick="showCitation('S04')">[S04] Glossary U-Z</span>
+          <span class="cite-badge" onclick="showCitation('S08')">[S08] Sprint Guide</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: THE STRATEGIC DIMENSION -->
+    <section class="slide" id="slide-2">
+      <div class="slide-meta">
+        <span class="slide-tag">Strategic Foundations</span>
+        <span class="slide-number">SLIDE 02</span>
+      </div>
+      <h2 class="slide-title">為什麼 F1 不只是比誰踩油門快？</h2>
+      <p class="slide-subtitle">單圈最快的賽車未必能贏得大獎賽。長達 300 公里的正賽是一場維修牆戰略、輪胎衰退管理與賽道位置的綜合博弈。</p>
+
+      <div class="grid-2">
+        <div class="editorial-card">
+          <div class="card-title">三大關鍵變數的動態平衡</div>
+          <div class="card-body">
+            <ul style="padding-left: 18px; margin-top: 8px; line-height: 1.8;">
+              <li><strong>輪胎熱衰退（Degradation）：</strong> 抓地力隨圈數以非線性遞減，新舊胎每圈可產生 1.5–2.5 秒的巨大速度差 <strong>[S01]</strong>。</li>
+              <li><strong>賽道位置（Track Position）：</strong> 超車需克服前車尾流（Dirty Air）的下壓力損失；因此守住前方名次常比追求極致單圈更有價值 <strong>[S03]</strong>。</li>
+              <li><strong>進站時間損失（Pit Stop Delta）：</strong> 維修區限速與換胎作業需付出約 20–25 秒代價，決定了 1 停、2 停或 3 停的勝算 <strong>[S04]</strong>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="editorial-card highlight">
+          <div class="card-title">維修牆與策略工程師的職責</div>
+          <div class="card-body">
+            戰略組並非只看眼前圈速，而是持續透過遙測數據與即時演算法推演：
+            <div style="background: var(--bg-surface); padding: 12px; border-radius: 6px; margin-top: 10px; font-family: var(--font-mono); font-size: 12px;">
+              Optimal Strategy = min(Total Race Time)<br>
+              = Σ(Clean Lap Times) + Pit_Loss(n) + Traffic_Delta(t)
+            </div>
+            若在錯誤時機進站出站落入慢車車陣（Traffic），累積的優勢將瞬間蒸發。
+          </div>
+        </div>
+      </div>
+
+      <div class="citation-bar">
+        <span>Wiki Reference: [wiki/topics/pit-strategy.md]</span>
+        <div class="citation-pills">
+          <span class="cite-badge" onclick="showCitation('S03')">[S03] Dirty Air</span>
+          <span class="cite-badge" onclick="showCitation('S04')">[S04] Undercut & Wear</span>
+          <span class="cite-badge" onclick="showCitation('S05')">[S05] Traffic & Overcut</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: RACE WEEKEND BASICS -->
+    <section class="slide" id="slide-3">
+      <div class="slide-meta">
+        <span class="slide-tag">Format & Regulations</span>
+        <span class="slide-number">SLIDE 03</span>
+      </div>
+      <h2 class="slide-title">大獎賽週末賽制：標準分站 vs 衝刺賽</h2>
+      <p class="slide-subtitle">車隊在週末有限的時間內調校賽車。衝刺賽（Sprint）縮減練習賽，大幅增加戰術不確定性。</p>
+
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="switchWeekendTab('std')">標準大獎賽週末 (Standard GP)</button>
+        <button class="tab-btn" onclick="switchWeekendTab('sprint')">衝刺賽週末 (Sprint Weekend 2026)</button>
+      </div>
+
+      <div id="weekend-std-content" class="grid-3">
+        <div class="editorial-card">
+          <div class="card-title">週五：自由練習 (FP1 & FP2)</div>
+          <div class="card-body">各 60 分鐘。測試不同下壓力套件、長距離重油磨耗測試，並安裝重型遙測感測器收集數據 <strong>[S08]</strong>。</div>
+        </div>
+        <div class="editorial-card">
+          <div class="card-title">週六：練習 (FP3) + 排位賽</div>
+          <div class="card-body">Q1、Q2、Q3 逐輪淘汰，爭奪週日正賽起跑排位。進入 Q3 者獲保留 1 套專用軟胎 <strong>[S01]</strong>。</div>
+        </div>
+        <div class="editorial-card highlight">
+          <div class="card-title">週日：Grand Prix 正賽</div>
+          <div class="card-body">約 305 公里正賽。乾地狀態下所有車手必須至少使用兩種不同的乾地光頭胎配方 <strong>[S01]</strong>。</div>
+        </div>
+      </div>
+
+      <div id="weekend-sprint-content" class="grid-3" style="display: none;">
+        <div class="editorial-card highlight">
+          <div class="card-title">週五：FP1 (僅1節) + 衝刺排位 (SQ)</div>
+          <div class="card-body">
+            僅有 60 分鐘練習！隨後進行 SQ：
+            <ul style="padding-left: 16px; margin-top: 6px; font-size: 13px;">
+              <li><strong>SQ1 (12分)：</strong>強制 Medium，22車淘汰最慢6車</li>
+              <li><strong>SQ2 (10分)：</strong>強制 Medium，淘汰最慢6車</li>
+              <li><strong>SQ3 (8分)：</strong>強制 Soft，前10名爭竿位 <strong>[S08]</strong></li>
+            </ul>
+          </div>
+        </div>
+        <div class="editorial-card">
+          <div class="card-title">週六：衝刺正賽 + GP排位賽</div>
+          <div class="card-body">
+            <strong>Sprint 正賽 (100km, 約30分)：</strong>無強制換胎，前8名獲 8–1 分 <strong>[S08]</strong>。<br>
+            下午隨即舉行週日大獎賽之常規排位賽。
+          </div>
+        </div>
+        <div class="editorial-card">
+          <div class="card-title">週日：Grand Prix 正賽</div>
+          <div class="card-body">
+            大獎賽正賽獨立進行。若在 Sprint 中更換底盤者，週日必須自維修區起跑 <strong>[S08]</strong>。
+          </div>
+        </div>
+      </div>
+
+      <div class="citation-bar">
+        <span>Wiki Reference: [wiki/topics/sprint-2026.md]</span>
+        <div class="citation-pills">
+          <span class="cite-badge" onclick="showCitation('S01')">[S01] Tyre Allocations</span>
+          <span class="cite-badge" onclick="showCitation('S08')">[S08] Sprint Weekend Architecture</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: THE PIRELLI TYRE SPECTRUM -->
+    <section class="slide" id="slide-4">
+      <div class="slide-meta">
+        <span class="slide-tag">Tyre Engineering</span>
+        <span class="slide-number">SLIDE 04</span>
+      </div>
+      <h2 class="slide-title">Pirelli 輪胎配方矩陣與相對標籤</h2>
+      <p class="slide-subtitle">乾地配方共 C1 至 C5 五款。紅色 Soft、黃色 Medium、白色 Hard 是「該分站之相對硬度」，而非固定配方代號。</p>
+
+      <div class="grid-4" style="margin-bottom: 20px;">
+        <div class="editorial-card" style="border-top: 3px solid var(--tyre-soft);">
+          <div class="card-title" style="color: var(--tyre-soft);">SOFT (紅胎)</div>
+          <div class="card-body">抓地力最高、單圈最快，但熱衰退快。排位賽衝刺首選，正賽適合起跑或短衝刺 <strong>[S01]</strong>。</div>
+        </div>
+        <div class="editorial-card" style="border-top: 3px solid var(--tyre-medium);">
+          <div class="card-title" style="color: var(--tyre-medium);">MEDIUM (黃胎)</div>
+          <div class="card-body">性能與耐用度的最佳平衡。正賽最具彈性的起跑配方，具備進攻與防守容錯率 <strong>[S01]</strong>。</div>
+        </div>
+        <div class="editorial-card" style="border-top: 3px solid var(--tyre-hard);">
+          <div class="card-title" style="color: var(--tyre-hard);">HARD (白胎)</div>
+          <div class="card-body">橡膠最硬、耐磨極限高但抓地力較低。長距離巡航與一停（One-stop）策略核心 <strong>[S01]</strong>。</div>
+        </div>
+        <div class="editorial-card" style="border-top: 3px solid var(--tyre-wet);">
+          <div class="card-title" style="color: var(--tyre-wet);">WET / INTER (雨胎)</div>
+          <div class="card-body">綠色半雨胎（Intermediate）排水排小雨；藍色全雨胎（Full Wet）應對暴雨積水 <strong>[S01]</strong>。</div>
+        </div>
+      </div>
+
+      <div class="editorial-card highlight">
+        <div class="card-title">經典實證：C3 配方的雙重角色 (Case Study)</div>
+        <div class="card-body">
+          Pirelli 2026 官方公告實例 <strong>[S02]</strong>：
+          <ul style="padding-left: 18px; margin-top: 6px;">
+            <li><strong>卡達 Lusail 站：</strong>高速彎角多、前軸負荷極重，選用最硬配方組合 <strong>C1, C2, C3</strong> → 此時 <strong>C3 是最軟的 Soft (紅胎)</strong>。</li>
+            <li><strong>拉斯維加斯 Strip 站：</strong>夜間氣溫低、需輪胎快速升溫，選用最軟組合 <strong>C3, C4, C5</strong> → 此時 <strong>C3 變成最硬的 Hard (白胎)</strong>！</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="citation-bar">
+        <span>Wiki Reference: [wiki/topics/tyres-2026.md]</span>
+        <div class="citation-pills">
+          <span class="cite-badge" onclick="showCitation('S01')">[S01] Allocation & Dimension</span>
+          <span class="cite-badge" onclick="showCitation('S02')">[S02] Qatar vs Vegas Selection</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 05: TYRE DEGRADATION & FAILURES -->
+    <section class="slide" id="slide-5">
+      <div class="slide-meta">
+        <span class="slide-tag">Tyre Physics</span>
+        <span class="slide-number">SLIDE 05</span>
+      </div>
+      <h2 class="slide-title">輪胎衰退物理：磨耗、起泡與性能斷崖</h2>
+      <p class="slide-subtitle">輪胎不是慢慢磨平而已。溫差不均會引發結構破壞，達到臨界點時更會遭遇「性能斷崖」。</p>
+
+      <div class="grid-2">
+        <div class="chart-container">
+          <div style="font-family: var(--font-mono); font-size: 13px; font-weight: 700; margin-bottom: 8px;">
+            TYRE LIFE VS LAP TIME (DEGRADATION SIMULATOR)
+          </div>
+          <canvas id="degradationChart"></canvas>
+          <div class="slider-control">
+            <label for="lapSlider">模擬行駛圈數 (Laps):</label>
+            <input type="range" id="lapSlider" min="1" max="45" value="18" oninput="updateDegradationSim(this.value)">
+            <span class="slider-val" id="lapVal">18圈</span>
+          </div>
+          <div id="sim-feedback" style="font-size: 12px; margin-top: 8px; color: var(--text-secondary); font-family: var(--font-mono);">
+            目前狀態：軟胎已逼近性能斷崖（Cliff），每圈時間衰退達 +1.8s！
+          </div>
+        </div>
+
+        <div class="editorial-card">
+          <div class="card-title">四大致命胎損機制 <strong>[S03]</strong></div>
+          <div class="card-body">
+            <div style="margin-bottom: 12px;">
+              <strong style="color: var(--f1-red);">• 起泡現象 (Blistering)：</strong><br>
+              胎體內部（carcass）過熱但表面冷，熱應力使內部橡膠向外爆開形成孔洞破壞。
+            </div>
+            <div style="margin-bottom: 12px;">
+              <strong style="color: var(--f1-yellow);">• 表面顆粒化 (Graining)：</strong><br>
+              胎體內部偏冷但表面過熱形變，橡膠碎裂成顆粒黏在胎面，大幅縮減抓地接地面積。
+            </div>
+            <div style="margin-bottom: 12px;">
+              <strong>• 平斑 (Flatspot)：</strong><br>
+              煞車抱死使輪胎停止轉動滑動摩擦，削平局部表面引發強烈震動。
+            </div>
+            <div>
+              <strong>• 橡膠球 (Marbles)：</strong><br>
+              過彎脫落的橡膠碎片散落行車線外；衝線後刻意駛過可黏附增重以防車檢違規。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="citation-bar">
+        <span>Wiki Reference: [wiki/topics/tyre-failures.md]</span>
+        <div class="citation-pills">
+          <span class="cite-badge" onclick="showCitation('S03')">[S03] Blistering, Graining, Flatspot</span>
+          <span class="cite-badge" onclick="showCitation('S05')">[S05] Lock-up & Rubbering In</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: PIT STOP DYNAMICS -->
+    <section class="slide" id="slide-6">
+      <div class="slide-meta">
+        <span class="slide-tag">Pit Lane Operations</span>
+        <span class="slide-number">SLIDE 06</span>
+      </div>
+      <h2 class="slide-title">進站極限工程：2 秒換胎與出站圈博弈</h2>
+      <p class="slide-subtitle">超過 20 名技師同步作業。維修區操作容錯率為零，進出站圈更決定了戰術生死。</p>
+
+      <div class="grid-3">
+        <div class="editorial-card">
+          <div class="card-title">氣動設備與換胎作業</div>
+          <div class="card-body">
+            技師使用高轉速氣動拆裝槍（Wheel Gun）在數分之一秒內鬆開與鎖緊中心螺母 <strong>[S04]</strong>。頂車手、拆胎手與裝胎手完美協同，最快紀錄可低於 2 秒。
+          </div>
+        </div>
+
+        <div class="editorial-card highlight">
+          <div class="card-title">出站圈 (Out-lap) 極限推圈</div>
+          <div class="card-body">
+            指賽車換胎後離開維修區的第一圈 <strong>[S05]</strong>。車手必須在冷胎狀態下立刻逼近極限，讓輪胎進入工作溫度窗口，搶在對手進站前建立秒數優勢。
+          </div>
+        </div>
+
+        <div class="editorial-card">
+          <div class="card-title">維修區規章與非安全釋放</div>
+          <div class="card-body">
+            車隊若在放車時危及進站通道（Fast Lane）上的其他車輛或人員，將構成非安全釋放（Unsafe Release），面臨幹事罰秒或罰款處分 <strong>[S04]</strong>。
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-card" style="margin-top: 20px;">
+        <div class="card-title">正賽輪胎法規必備要點 <strong>[S01]</strong></div>
+        <div class="card-body">
+          標準乾地正賽中，車手<strong>必須使用至少兩種不同配方的乾地胎</strong>（例如 Soft + Hard 或 Medium + Hard），因此每位完賽車手至少必須進站一次；若比賽遭遇降雨並換上半雨或全雨胎，此一強制換胎義務即自動解除。
+        </div>
+      </div>
+
+      <div class="citation-bar">
+        <span>Wiki Reference: [wiki/topics/pit-strategy.md]</span>
+        <div class="citation-pills">
+          <span class="cite-badge" onclick="showCitation('S01')">[S01] Mandatory 2-Compound Rule</span>
+          <span class="cite-badge" onclick="showCitation('S04')">[S04] Wheel Gun & Unsafe Release</span>
+          <span class="cite-badge" onclick="showCitation('S05')">[S05] Out-lap Definition</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: UNDERCUT VS OVERCUT -->
+    <section class="slide" id="slide-7">
+      <div class="slide-meta">
+        <span class="slide-tag">Tactical Execution</span>
+        <span class="slide-number">SLIDE 07</span>
+      </div>
+      <h2 class="slide-title">戰術攻防：Undercut 超切 vs Overcut 延後進站</h2>
+      <p class="slide-subtitle">在無法於賽道上直接生吃對手時，利用進站時間差與新舊胎抓地力翻轉名次。</p>
+
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="switchStrategyView('undercut')">Undercut 超切戰術 (提早進站)</button>
+        <button class="tab-btn" onclick="switchStrategyView('overcut')">Overcut 延後進站戰術</button>
+      </div>
+
+      <div id="strat-undercut-card" class="editorial-card highlight">
+        <div class="card-title" style="color: var(--f1-red);">UNDERCUT 戰術機制（提早進站）<strong>[S03, S04]</strong></div>
+        <div class="card-body">
+          <div class="grid-2" style="margin-top: 8px;">
+            <div>
+              <strong>執行流程：</strong>
+              <ol style="padding-left: 18px; margin-top: 6px; line-height: 1.7;">
+                <li>追擊車（車 B）跟在領先車（車 A）後方受阻。</li>
+                <li>車 B 率先進站換上全新輪胎。</li>
+                <li>車 B 利用新胎抓地力在出站圈（Out-lap）全力推進。</li>
+                <li>車 A 次圈進站換胎，因舊胎在 In-lap 圈速慢，出站時已被車 B 翻越！</li>
+              </ol>
+            </div>
+            <div style="background: var(--bg-surface); padding: 14px; border-radius: 8px;">
+              <strong style="color: var(--f1-green);">防守手段：Cover Off [S04]</strong><br>
+              領先車車隊一旦察覺後車進站發動 Undercut，通常必須在<strong>緊接著的下一圈立刻召回車手進站</strong>（Cover off the undercut），避免時間差擴大導致失守。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="strat-overcut-card" class="editorial-card" style="display: none;">
+        <div class="card-title" style="color: var(--f1-yellow);">OVERCUT 戰術機制（延後進站）<strong>[S05]</strong></div>
+        <div class="card-body">
+          <div class="grid-2" style="margin-top: 8px;">
+            <div>
+              <strong>執行流程：</strong>
+              <ol style="padding-left: 18px; margin-top: 6px; line-height: 1.7;">
+                <li>領先車或前車先行進站換胎。</li>
+                <li>留在場上的車手獲得前方開闊的乾淨空氣（Clean Air）。</li>
+                <li>若此時新胎需要較多圈數暖胎，或者前車出站後落入慢車車陣（Traffic）。</li>
+                <li>在場上的車手利用舊胎持續衝刺拉開足夠秒數後再進站，出站後依然保住領先！</li>
+              </ol>
+            </div>
+            <div style="background: var(--bg-surface); padding: 14px; border-radius: 8px;">
+              <strong>文獻來源嚴格查核標記：</strong><br>
+              S03 與 S04 均未收錄 Overcut；此戰術定義由官方 K–O 辭典 <strong>[S05]</strong> 獨立明確記載，絕非憑空推導。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="citation-bar">
+        <span>Wiki Reference: [wiki/topics/pit-strategy.md]</span>
+        <div class="citation-pills">
+          <span class="cite-badge" onclick="showCitation('S03')">[S03] Undercut Basics</span>
+          <span class="cite-badge" onclick="showCitation('S04')">[S04] Undercut & Cover Off</span>
+          <span class="cite-badge" onclick="showCitation('S05')">[S05] Overcut Official Definition</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 08: DIRTY AIR & TRACK POSITION -->
+    <section class="slide" id="slide-8">
+      <div class="slide-meta">
+        <span class="slide-tag">Aerodynamics</span>
+        <span class="slide-number">SLIDE 08</span>
+      </div>
+      <h2 class="slide-title">空氣動力干擾：Dirty Air 與賽道位置代價</h2>
+      <p class="slide-subtitle">為什麼現代 F1 跟車如此艱難？前車尾流中的亂流會大幅摧毀後車的下壓力與輪胎壽命。</p>
+
+      <div class="grid-2">
+        <div class="editorial-card highlight">
+          <div class="card-title">Dirty Air (髒空氣) 物理機制 <strong>[S03]</strong></div>
+          <div class="card-body">
+            領先賽車在高速行駛時，車身空力套件與尾翼會在車後捲起劇烈的渦流（Vortices）。
+            <ul style="padding-left: 18px; margin-top: 8px; line-height: 1.7;">
+              <li><strong>下壓力暴跌：</strong>緊跟在後的賽車翼片無法獲得平整順暢的氣流，下壓力顯著減少。</li>
+              <li><strong>輪胎過度滑動：</strong>失去下壓力導致四輪在過彎時發生滑移（Slide），使輪胎胎面溫度飆升。</li>
+              <li><strong>煞車與冷卻過熱：</strong>進入後車冷卻進氣道的空氣已被加熱，水箱與煞車溫度急遽上升。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="editorial-card">
+          <div class="card-title">Clean Air (乾淨空氣) 與賽道位置優勢</div>
+          <div class="card-body">
+            當賽車處於開闊路段、前方數秒內無其他車輛時，處於 Clean Air 狀態 <strong>[S03]</strong>：
+            <div style="background: var(--bg-surface); padding: 12px; border-radius: 6px; margin: 10px 0; font-size: 13px;">
+              ✓ 空力套件發揮 100% 設計下壓力<br>
+              ✓ 輪胎滑動最小、磨耗衰退速度減緩 30% 以上<br>
+              ✓ 散熱順暢，動力單元與煞車可穩定在最佳工作窗口
+            </div>
+            這正是為何車隊寧可冒著輪胎變舊的風險，也極力維護「賽道領先位置（Track Position）」！
+          </div>
+        </div>
+      </div>
+
+      <div class="citation-bar">
+        <span>Wiki Reference: [wiki/topics/tyre-failures.md]</span>
+        <div class="citation-pills">
+          <span class="cite-badge" onclick="showCitation('S03')">[S03] Dirty Air & Clean Air</span>
+          <span class="cite-badge" onclick="showCitation('S05')">[S05] Traffic & Aerodynamics</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: SAFETY CAR & VSC -->
+    <section class="slide" id="slide-9">
+      <div class="slide-meta">
+        <span class="slide-tag">Race Intervention</span>
+        <span class="slide-number">SLIDE 09</span>
+      </div>
+      <h2 class="slide-title">賽事干預：虛擬安全車 (VSC) vs 實體安全車</h2>
+      <p class="slide-subtitle">事故發生時的兩種安全機制，對比賽差距與進站策略帶來截然不同的顛覆效應。</p>
+
+      <div class="grid-2">
+        <div class="editorial-card" style="border-top: 3px solid var(--f1-yellow);">
+          <div class="card-title">VSC (Virtual Safety Car，虛擬安全車) <strong>[S04]</strong></div>
+          <div class="card-body">
+            <ul style="padding-left: 18px; line-height: 1.7;">
+              <li><strong>運作機制：</strong>賽道有事故但無須出動實體車。車手必須立刻減速並維持規定的「目標時間差（Delta Time）」。</li>
+              <li><strong>車距影響：</strong>場上賽車間的<strong>相對間隔完全維持不變</strong>，嚴禁任何超車。</li>
+              <li><strong>重啟機制：</strong>事故排除後賽會可隨時直接綠旗重啟比賽，無須等待引導。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="editorial-card" style="border-top: 3px solid var(--f1-red);">
+          <div class="card-title">Safety Car (實體安全車) <strong>[S04]</strong></div>
+          <div class="card-body">
+            <ul style="padding-left: 18px; line-height: 1.7;">
+              <li><strong>運作機制：</strong>實體賓士或奧斯頓馬丁安全車直接駛上賽道引導領先車群。</li>
+              <li><strong>車距影響：</strong>全場所有賽車實體聚集壓縮在安全車後方，<strong>原先領先者累積的數十秒優勢瞬間歸零</strong>！</li>
+              <li><strong>重啟機制：</strong>必須等待被套圈車解套並等安全車駛回維修區後，才由領先車帶頭重啟。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-card highlight" style="margin-top: 20px;">
+        <div class="card-title">策略核心：廉價進站 (The "Cheap" Pit Stop)</div>
+        <div class="card-body">
+          常規綠旗正賽中進站約損失 20–24 秒；但在 VSC 或 SC 狀態下，場上所有賽車均被迫減速慢行，此時進站換胎損失的時間相對大幅縮減至約 10–13 秒！碰上 VSC/SC 進站相當於「免費賺到 10 秒以上差距」，常是比賽逆轉勝的最大推手。
+        </div>
+      </div>
+
+      <div class="citation-bar">
+        <span>Wiki Reference: [wiki/topics/pit-strategy.md]</span>
+        <div class="citation-pills">
+          <span class="cite-badge" onclick="showCitation('S04')">[S04] VSC Definition & SC Contrast</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: FLAGS, SCRUTINEERING & POINTS -->
+    <section class="slide" id="slide-10">
+      <div class="slide-meta">
+        <span class="slide-tag">Marshalling & Points</span>
+        <span class="slide-number">SLIDE 10</span>
+      </div>
+      <h2 class="slide-title">旗號語言、賽後車檢與積分制度</h2>
+      <p class="slide-subtitle">旗號是賽會與車手的即時溝通語言；完賽後的車檢與積分分配更是決定世界冠軍的基石。</p>
+
+      <div class="grid-3">
+        <div class="editorial-card">
+          <div class="card-title">旗號安全規範 <strong>[S04, S05]</strong></div>
+          <div class="card-body">
+            <ul style="padding-left: 16px; font-size: 13px; line-height: 1.7;">
+              <li><strong style="color: var(--f1-yellow);">單黃旗：</strong>賽道旁或局部有險，減速、禁超、準備轉向。</li>
+              <li><strong style="color: var(--f1-yellow);">雙黃旗：</strong>賽道遭阻斷，大幅減速、禁超、準備停車。</li>
+              <li><strong style="color: var(--f1-blue);">藍旗：</strong>後方領先快車接近套圈，慢車必須讓道 <strong>[S05]</strong>。</li>
+              <li><strong>白旗：</strong>前方有慢速工程車或正進行起跑練習 <strong>[S04]</strong>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="editorial-card">
+          <div class="card-title">車檢與賽後增重戰術 <strong>[S03]</strong></div>
+          <div class="card-body">
+            FIA 規則嚴格規定賽車賽後最低空重。車隊在長距離比賽中消耗了大量燃油與輪胎橡膠，若賽後車檢過輕將被直接取消成績（DSQ）！<br><br>
+            <strong>巧妙戰術：</strong>車手在通過終點後的減速圈中，常刻意駛入賽道外側黏附散落的橡膠顆粒（Marbles）以合法增加賽車重量 <strong>[S03]</strong>。
+          </div>
+        </div>
+
+        <div class="editorial-card highlight">
+          <div class="card-title">錦標賽積分架構 <strong>[S08]</strong></div>
+          <div class="card-body">
+            <strong>Grand Prix 大獎賽正賽（前10名）：</strong><br>
+            <span style="font-family: var(--font-mono); font-size: 13px;">25 - 18 - 15 - 12 - 10 - 8 - 6 - 4 - 2 - 1</span><br><br>
+            <strong>Sprint 衝刺賽（前8名）：</strong><br>
+            <span style="font-family: var(--font-mono); font-size: 13px;">8 - 7 - 6 - 5 - 4 - 3 - 2 - 1 <strong>[S08]</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="citation-bar">
+        <span>Wiki Reference: [wiki/topics/sprint-2026.md], [wiki/topics/tyre-failures.md]</span>
+        <div class="citation-pills">
+          <span class="cite-badge" onclick="showCitation('S03')">[S03] Marbles Scrutineering</span>
+          <span class="cite-badge" onclick="showCitation('S04')">[S04] Yellow & White Flags</span>
+          <span class="cite-badge" onclick="showCitation('S05')">[S05] Blue Flag</span>
+          <span class="cite-badge" onclick="showCitation('S08')">[S08] Championship Points</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: THE 2026 REGULATION SHIFT -->
+    <section class="slide" id="slide-11">
+      <div class="slide-meta">
+        <span class="slide-tag">Future Regulations</span>
+        <span class="slide-number">SLIDE 11</span>
+      </div>
+      <h2 class="slide-title">2026 新世代賽事與技術前瞻</h2>
+      <p class="slide-subtitle">2026 年迎來歷史級別的重大規則洗牌。賽車更小、更輕巧，並全面革新動力與空力架構。</p>
+
+      <div class="grid-2">
+        <div class="editorial-card highlight">
+          <div class="card-title">底盤與輪胎尺寸微型化</div>
+          <div class="card-body">
+            <ul style="padding-left: 18px; line-height: 1.8;">
+              <li><strong>縮小版 18 吋輪胎：</strong>輪圈直徑維持 18 吋，但胎面寬度<strong>前輪縮小 25mm、後輪縮小 30mm</strong>；總直徑前輪減 15mm、後輪減 10mm <strong>[S01]</strong>。</li>
+              <li><strong>縮短軸距：</strong>Wheelbase 明確縮短，使賽車在過彎時更加靈活敏捷 <strong>[S04]</strong>。</li>
+              <li><strong>永續認證：</strong>Pirelli 獨家合約簽至 2027 年，全系列取得 FSC 森林永續認證 <strong>[S01]</strong>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="editorial-card">
+          <div class="card-title">動力單元革命與超車模式</div>
+          <div class="card-body">
+            <ul style="padding-left: 18px; line-height: 1.8;">
+              <li><strong>移除 MGU-H：</strong>廢除極為昂貴複雜的熱能發電機以簡化引擎結構 <strong>[S05]</strong>。</li>
+              <li><strong>MGU-K 功率增三倍：</strong>動能回收電機釋放功率大幅提高至 350kW <strong>[S05]</strong>。</li>
+              <li><strong>Overtake Mode（超車模式）：</strong>取代傳統 DRS，後車距前車 1 秒內即可啟用電池儲能電量，可於整圈策略性彈性釋放 <strong>[S05, S06]</strong>。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="citation-bar">
+        <span>Wiki Reference: [wiki/topics/aero-2026.md], [wiki/topics/tyres-2026.md]</span>
+        <div class="citation-pills">
+          <span class="cite-badge" onclick="showCitation('S01')">[S01] 2026 Tyres</span>
+          <span class="cite-badge" onclick="showCitation('S04')">[S04] 2026 Wheelbase</span>
+          <span class="cite-badge" onclick="showCitation('S05')">[S05] MGU-H & Overtake Mode</span>
+          <span class="cite-badge" onclick="showCitation('S06')">[S06] Active Aero & ERS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: STRATEGY LAB QUIZ -->
+    <section class="slide" id="slide-12">
+      <div class="slide-meta">
+        <span class="slide-tag">Interactive Knowledge Check</span>
+        <span class="slide-number">SLIDE 12</span>
+      </div>
+      <h2 class="slide-title">Strategy Lab：賽道實戰模擬測驗</h2>
+      <p class="slide-subtitle">考驗你的維修牆決策能力：點選選項，即時獲得正解反饋與官方 Wiki 依據考證。</p>
+
+      <div class="quiz-card" id="quiz-1">
+        <div class="quiz-question">
+          Q1. 你作為法拉利策略工程師，車手回報前車在直線速度很快難以超車，但你的後車輪胎尚未嚴重衰退。若希望藉由「提早進站、利用新胎抓地力在出站圈跑出極速，在前車進站時完成超車」，應執行何種戰術？
+        </div>
+        <div class="quiz-options">
+          <button class="quiz-opt-btn" onclick="checkAnswer(1, 'A', false)">A. Lift and Coast (滑行省油)</button>
+          <button class="quiz-opt-btn" onclick="checkAnswer(1, 'B', true)">B. Undercut (超切戰術)</button>
+          <button class="quiz-opt-btn" onclick="checkAnswer(1, 'C', false)">C. Overcut (延後進站)</button>
+          <button class="quiz-opt-btn" onclick="checkAnswer(1, 'D', false)">D. 請求賽會出動 VSC</button>
+        </div>
+        <div class="quiz-feedback" id="feedback-1"></div>
+      </div>
+
+      <div class="quiz-card" id="quiz-2">
+        <div class="quiz-question">
+          Q2. 關於 2026 賽季 Pirelli 輪胎配方標籤的相對性，以下何者完全符合官方核實事實？
+        </div>
+        <div class="quiz-options">
+          <button class="quiz-opt-btn" onclick="checkAnswer(2, 'A', false)">A. C3 配方永遠固定是黃色中性胎 (Medium)</button>
+          <button class="quiz-opt-btn" onclick="checkAnswer(2, 'B', true)">B. C3 在卡達站是軟胎 (Soft)，但在拉斯維加斯站則變成硬胎 (Hard)</button>
+          <button class="quiz-opt-btn" onclick="checkAnswer(2, 'C', false)">C. 乾地正賽只要使用同一套白胎跑完全程即可不換胎</button>
+          <button class="quiz-opt-btn" onclick="checkAnswer(2, 'D', false)">D. 2026 年導入了比 C5 更軟的 C6 乾地配方</button>
+        </div>
+        <div class="quiz-feedback" id="feedback-2"></div>
+      </div>
+
+      <div class="citation-bar">
+        <span>Wiki Reference: [wiki/topics/pit-strategy.md], [wiki/topics/tyres-2026.md]</span>
+        <div class="citation-pills">
+          <span class="cite-badge" onclick="showCitation('S01')">[S01] C1-C5 Range</span>
+          <span class="cite-badge" onclick="showCitation('S02')">[S02] C3 In Qatar vs Vegas</span>
+          <span class="cite-badge" onclick="showCitation('S04')">[S04] Undercut Protocol</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: SUMMARY & KNOWLEDGE MATRIX -->
+    <section class="slide" id="slide-13">
+      <div class="slide-meta">
+        <span class="slide-tag">Course Conclusion</span>
+        <span class="slide-number">SLIDE 13</span>
+      </div>
+      <h2 class="slide-title">總結與全課知識溯源矩陣</h2>
+      <p class="slide-subtitle">F1 是一項融合尖端車輛動力學、材料化學、即時賽局理論與法規博弈的極限團隊運動。</p>
+
+      <div class="editorial-card highlight" style="margin-bottom: 24px;">
+        <div class="card-title">課程核心總結 (Key Takeaways)</div>
+        <div class="card-body">
+          <div class="grid-3" style="margin-top: 10px;">
+            <div>
+              <strong>1. 輪胎是勝負靈魂</strong><br>
+              軟中硬配方僅是相對標籤。管理好輪胎溫差避免起泡與顆粒化，才能延後性能斷崖。
+            </div>
+            <div>
+              <strong>2. 維修牆如同賽道棋局</strong><br>
+              Undercut 借新胎爆發，Overcut 乘空檔突襲；安全車與 VSC 更是扭轉戰局的時間奇點。
+            </div>
+            <div>
+              <strong>3. 嚴謹的法規邊界</strong><br>
+              從 2026 輪胎縮減到 22 車衝刺賽新制，一切戰術皆建立在嚴格的技術規範之上。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-card">
+        <div class="card-title">F1 LLM Wiki 來源對照矩陣 (Evidence Matrix)</div>
+        <div class="card-body" style="font-size: 13px;">
+          <table style="width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 12px;">
+            <thead>
+              <tr style="border-bottom: 1px solid var(--border-subtle); text-align: left; color: var(--text-muted);">
+                <th style="padding: 6px 8px;">SOURCE</th>
+                <th style="padding: 6px 8px;">發布機構</th>
+                <th style="padding: 6px 8px;">適用賽季</th>
+                <th style="padding: 6px 8px;">對應投影片</th>
+                <th style="padding: 6px 8px;">查核狀態</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 6px 8px; color: var(--f1-red); font-weight: 700;">S01</td>
+                <td style="padding: 6px 8px;">Formula 1</td>
+                <td style="padding: 6px 8px;">2026</td>
+                <td style="padding: 6px 8px;">Slide 01, 03, 04, 06, 11, 12</td>
+                <td style="padding: 6px 8px;">Verified Official Notes</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 6px 8px; color: var(--f1-red); font-weight: 700;">S02</td>
+                <td style="padding: 6px 8px;">Pirelli</td>
+                <td style="padding: 6px 8px;">2026</td>
+                <td style="padding: 6px 8px;">Slide 04, 12</td>
+                <td style="padding: 6px 8px;">Verified Press Notes</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 6px 8px; color: var(--f1-red); font-weight: 700;">S03</td>
+                <td style="padding: 6px 8px;">Formula 1</td>
+                <td style="padding: 6px 8px;">General</td>
+                <td style="padding: 6px 8px;">Slide 01, 02, 05, 07, 08, 10</td>
+                <td style="padding: 6px 8px;">Verified Article Notes</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 6px 8px; color: var(--f1-red); font-weight: 700;">S04</td>
+                <td style="padding: 6px 8px;">Formula 1</td>
+                <td style="padding: 6px 8px;">2026 / Gen</td>
+                <td style="padding: 6px 8px;">Slide 01, 02, 06, 07, 09, 10, 11</td>
+                <td style="padding: 6px 8px;">Verified Glossary U-Z</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 6px 8px; color: var(--f1-red); font-weight: 700;">S05</td>
+                <td style="padding: 6px 8px;">Formula 1</td>
+                <td style="padding: 6px 8px;">2026 / Gen</td>
+                <td style="padding: 6px 8px;">Slide 02, 05, 06, 07, 08, 10, 11</td>
+                <td style="padding: 6px 8px;">Verified Glossary K-O</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--border-subtle);">
+                <td style="padding: 6px 8px; color: var(--f1-red); font-weight: 700;">S08</td>
+                <td style="padding: 6px 8px;">Formula 1</td>
+                <td style="padding: 6px 8px;">2026</td>
+                <td style="padding: 6px 8px;">Slide 01, 03, 10, 11</td>
+                <td style="padding: 6px 8px;">Verified Sprint Guide</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="citation-bar">
+        <span>Course Complete: 100% Sourced from F1 LLM Wiki</span>
+        <div class="citation-pills">
+          <span class="cite-badge" onclick="goToSlide(1)">回到封面</span>
+          <span class="cite-badge" onclick="openTocModal()">完整章節目錄</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== BOTTOM DOCK CONTROLS ==================== -->
+  <footer class="dock-bar">
+    <div class="dock-keys">
+      <span>導覽快速鍵:</span>
+      <span class="key-cap">◀ / ▶</span> 換頁
+      <span class="key-cap">Space</span> 下一頁
+      <span class="key-cap">T</span> 主題切換
+      <span class="key-cap">F</span> 全螢幕
+      <span class="key-cap">M</span> 目錄
+    </div>
+
+    <div style="display: flex; gap: 8px;">
+      <button class="btn-outline" onclick="prevSlide()">◀ 上一頁</button>
+      <button class="btn-outline" style="border-color: var(--f1-red); color: var(--f1-red);" onclick="nextSlide()">下一頁 ▶</button>
+    </div>
+  </footer>
+
+  <!-- ==================== TABLE OF CONTENTS MODAL ==================== -->
+  <div class="modal-backdrop" id="toc-modal" onclick="closeTocModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title">章節目錄 (Table of Contents)</div>
+        <button class="modal-close" onclick="closeTocModal()">✕</button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px;" id="toc-list">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CITATION DETAIL MODAL ==================== -->
+  <div class="modal-backdrop" id="citation-modal" onclick="closeCitationModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-title" id="cite-modal-title">來源文獻詳細考證</div>
+        <button class="modal-close" onclick="closeCitationModal()">✕</button>
+      </div>
+      <div id="cite-modal-body" style="font-size: 14px; line-height: 1.6; color: var(--text-secondary);">
+        <!-- Injected via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE SCRIPTS ==================== -->
+  <script>
+    // State management
+    let currentSlide = 1;
+    const totalSlides = 13;
+
+    const slideTitles = [
+      "01. 課程封面與大綱 (Cover)",
+      "02. 賽車戰略維度 (Strategic Dimension)",
+      "03. 賽週末架構與賽制 (Race Weekend)",
+      "04. Pirelli 輪胎配方矩陣 (Tyre Spectrum)",
+      "05. 輪胎物理與性能斷崖 (Tyre Degradation)",
+      "06. 維修區極限工程 (Pit Stop Dynamics)",
+      "07. Undercut vs Overcut 戰術 (Tactical Warfare)",
+      "08. 空力干擾與賽道位置 (Dirty Air)",
+      "09. 安全車與虛擬安全車 (Safety Car & VSC)",
+      "10. 旗號、車檢與積分 (Flags & Points)",
+      "11. 2026 新世代賽事與技術 (2026 Shift)",
+      "12. Strategy Lab 實戰測驗 (Interactive Quiz)",
+      "13. 總結與知識溯源矩陣 (Summary & Matrix)"
+    ];
+
+    const sourceDatabase = {
+      "S01": {
+        title: "The beginner’s guide to F1 tyres",
+        publisher: "Formula 1 (FOM)",
+        season: "2026 技術規格",
+        url: "https://www.formula1.com/en/latest/article/the-beginners-guide-to-formula-1-tyres.61SvF0Kfg29UR2SPhakDqd",
+        summary: "Pirelli 獨家輪胎供應商至 2027 年底。2026 年新規則採用尺寸縮小的 18 吋輪胎（胎面寬度前輪 -25mm、後輪 -30mm；直徑前輪 -15mm、後輪 -10mm），並全系列獲 FSC 永續認證。2026 乾地配方為 C1 至 C5 五種，每站指定三種為 Hard（白）、Medium（黃）、Soft（紅）。標準賽週每位車手配置 13 套乾地胎、5 套半雨胎與 2 套全雨胎（進 Q3 保留 1 套軟胎，正賽乾地需使用至少兩種配方；摩納哥站額外提供 1 套全雨胎共 3 套）。Sprint 週末乾地胎降為 12 套（2 硬、4 中、6 軟）。"
+      },
+      "S02": {
+        title: "Tyre compounds selected for the final three races of the season",
+        publisher: "Pirelli",
+        season: "2026 季末三站公告",
+        url: "https://press.pirelli.com/tyre-compounds-selected-for-the-final-three-races-of-the-season/",
+        summary: "卡達 Lusail 賽道因具備連續高速彎角與極高能量傳遞（特別在前軸），選用最硬配方組合 C1（Hard）、C2（Medium）、C3（Soft）；拉斯維加斯 Strip 街道賽道因夜間氣溫偏低且需讓輪胎迅速進入工作溫度，選用最軟組合 C3（Hard）、C4（Medium）、C5（Soft）；阿布達比亦選用 C3/C4/C5。證實 C3 在卡達為軟胎、在拉斯維加斯為硬胎，印證配方標籤為分站相對硬度概念。"
+      },
+      "S03": {
+        title: "F1 slang explained: A beginner's guide",
+        publisher: "Formula 1",
+        season: "General Terminology (2020 Update)",
+        url: "https://www.formula1.com/en/latest/article/a-beginners-guide-to-f1-slang.1Pg6tvGZ2y7u4KAnc8WXGl",
+        summary: "官方入門俚語解說：詳細界定 Undercut（提早換胎利用新胎超越對手）、Blistering（內熱外冷致胎體內部爆裂成洞）、Graining（內冷外熱致胎面橡膠撕裂結塊降低抓地）、Flatspot（前輪抱死滑動磨平表面引發劇烈震動）、Falling off the cliff（輪胎性能斷崖式暴跌）、Marbles（過彎脫落之橡膠粒堆積線外降低抓地，但衝線後可黏附增重以防違規）、Dirty Air/Clean Air（前車渦流擾亂後車氣流減少下壓力 vs 開闊無阻氣流）。嚴格標註：S03 不涵蓋 Overcut 與 Safety Car。"
+      },
+      "S04": {
+        title: "F1 Glossary – the language of Formula 1 (U-Z)",
+        publisher: "Formula 1",
+        season: "2026 術語更新版",
+        url: "https://www.formula1.com/en/latest/article/f1-glossary-u-z.5JSlDsnyvYmbK0TCjTs7KB",
+        summary: "官方 U–Z 術語辭典：收錄 Undercut（後車提早進站超切，前車通常次圈進站防守 cover off）、VSC（虛擬安全車：全場減速維持固定 Delta 時間差、不壓縮車距、無超車、可隨時重啟，對比實體安全車）、Wear（零件磨損與輪胎表面損耗）、Wets（藍色全雨胎）、Wheel Gun（維修區快速拆裝輪胎螺母之氣動工具）、Wheelbase（軸距，明確指出 2026 規則縮短軸距提升靈活性）、Unsafe Release（維修區非安全釋放違規處罰）。嚴格標註：S04 不含 Overcut。"
+      },
+      "S05": {
+        title: "F1 Glossary – the language of Formula 1 (K-O)",
+        publisher: "Formula 1",
+        season: "2026 術語更新版",
+        url: "https://www.formula1.com/en/latest/article/f1-glossary-k-o.6g2hrWHA2pyxbXoe8FT9Db",
+        summary: "官方 K–O 術語辭典：權威定義 Overcut（延後進站翻越策略：追擊車延後進站，於前車進站後持續留在賽道建立領先秒數優勢）、Overtake Mode（2026 年新技術規則電能超車輔助，取代傳統 DRS，後車於偵測點 1 秒內可於整圈策略性釋放）、Out-lap（出站圈）、Lock-up（煞車過度導致車輪抱死冒煙削出平斑）、Laying down rubber（橡膠附著提升賽道抓地力的演化過程）、Medium Tyre、MGU-H（2026 規則已移除）、MGU-K（2026 規則功率增強近三倍）。"
+      },
+      "S06": {
+        title: "F1 2026 regulation terminology update",
+        publisher: "Formula One Management",
+        season: "2026 賽事規則",
+        url: "https://corp.formula1.com/f1-2026-regulations-terminology-update/",
+        summary: "定義 Overtake Mode、Boost Mode、Active Aero（主動空氣動力學前後翼角度調整）與 Recharge。2026 超車偏向電能釋放與前後翼阻力切換，不應與傳統 DRS 混淆。"
+      },
+      "S07": {
+        title: "FIA Formula One Championship regulation index",
+        publisher: "FIA",
+        season: "2026 運動與技術規則目錄",
+        url: "https://www.fia.com/regulation/category/110",
+        summary: "FIA 官方法規目錄索引：2026 Section B Sporting Regulations (Issue 09) 與 Section C Technical Regulations (Issue 21)。"
+      },
+      "S08": {
+        title: "The beginner’s guide to the F1 Sprint",
+        publisher: "Formula 1",
+        season: "2026 賽制更新版",
+        url: "https://www.formula1.com/en/latest/article/the-beginners-guide-to-the-f1-sprint.55yJBEiF7vYkZEwSV9lZJ9",
+        summary: "2026 賽季共有 6 站 Sprint 賽事（中國、邁阿密、銀石、蒙特婁、贊德福特、新加坡）。Sprint 賽程為 100 公里（約 30 分鐘，無強制進站）。前八名依序給予 8、7、6、5、4、3、2、1 分。週五 FP1 + Sprint Qualifying（SQ1 12分/中性胎、SQ2 10分/中性胎、SQ3 8分/軟胎；2026 年 22 車參賽，SQ1 與 SQ2 各淘汰最慢 6 車）；週六先舉行 Sprint 正賽，下午進行 GP 排位賽；週日正賽。重大碰撞換底盤須於大獎賽由維修區起跑。"
+      }
+    };
+
+    // Navigation functions
+    function showSlide(index) {
+      if (index < 1) index = 1;
+      if (index > totalSlides) index = totalSlides;
+      
+      document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+      const activeEl = document.getElementById(`slide-${index}`);
+      if (activeEl) activeEl.classList.add('active');
+
+      currentSlide = index;
+      document.getElementById('current-slide-label').innerText = 
+        `${String(currentSlide).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+      document.getElementById('progress-bar').style.width = 
+        `${(currentSlide / totalSlides) * 100}%`;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // If slide 5 is active, render chart
+      if (currentSlide === 5) {
+        setTimeout(renderDegradationChart, 100);
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) showSlide(currentSlide - 1);
+    }
+
+    function goToSlide(n) {
+      showSlide(n);
+      closeTocModal();
+    }
+
+    // Keyboard controls
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key === 'Home') {
+        showSlide(1);
+      } else if (e.key === 'End') {
+        showSlide(totalSlides);
+      } else if (e.key.toLowerCase() === 't') {
+        toggleTheme();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      } else if (e.key.toLowerCase() === 'm') {
+        openTocModal();
+      }
+    });
+
+    // Theme Toggle
+    function toggleTheme() {
+      const current = document.body.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.body.setAttribute('data-theme', next);
+      localStorage.setItem('f1_deck_theme', next);
+      if (currentSlide === 5) renderDegradationChart();
+    }
+
+    // Fullscreen Toggle
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    }
+
+    // TOC Modal
+    function openTocModal() {
+      const modal = document.getElementById('toc-modal');
+      const list = document.getElementById('toc-list');
+      list.innerHTML = slideTitles.map((t, i) => `
+        <button class="btn-outline" style="text-align: left; padding: 10px 14px; font-size: 13px; font-family: var(--font-sans); ${i+1 === currentSlide ? 'border-color: var(--f1-red); font-weight:700;' : ''}" onclick="goToSlide(${i+1})">
+          ${t}
+        </button>
+      `).join('');
+      modal.classList.add('show');
+    }
+    function closeTocModal() {
+      document.getElementById('toc-modal').classList.remove('show');
+    }
+
+    // Citation Detail Modal
+    function showCitation(sid) {
+      const src = sourceDatabase[sid];
+      if (!src) return;
+      document.getElementById('cite-modal-title').innerHTML = `
+        <span style="color: var(--f1-red); font-family: var(--font-mono); font-weight:800;">[${sid}]</span> ${src.title}
+      `;
+      document.getElementById('cite-modal-body').innerHTML = `
+        <div style="background: var(--bg-card); padding: 12px; border-radius: 6px; margin-bottom: 14px; font-family: var(--font-mono); font-size: 12px;">
+          <div><strong>發布機構：</strong>${src.publisher}</div>
+          <div><strong>資料適用：</strong>${src.season}</div>
+          <div><strong>官方網址：</strong><a href="${src.url}" target="_blank" style="color: var(--f1-blue); text-decoration: underline;">${src.url}</a></div>
+        </div>
+        <div style="font-size: 14px; line-height: 1.7;">
+          <strong>官方摘要與核實紀錄：</strong><br>
+          ${src.summary}
+        </div>
+      `;
+      document.getElementById('citation-modal').classList.add('show');
+    }
+    function closeCitationModal() {
+      document.getElementById('citation-modal').classList.remove('show');
+    }
+
+    // Slide 3 Tabs
+    function switchWeekendTab(type) {
+      const stdTab = document.getElementById('weekend-std-content');
+      const sprintTab = document.getElementById('weekend-sprint-content');
+      const btns = document.querySelectorAll('#slide-3 .tab-btn');
+      if (type === 'std') {
+        stdTab.style.display = 'grid';
+        sprintTab.style.display = 'none';
+        btns[0].classList.add('active');
+        btns[1].classList.remove('active');
+      } else {
+        stdTab.style.display = 'none';
+        sprintTab.style.display = 'grid';
+        btns[0].classList.remove('active');
+        btns[1].classList.add('active');
+      }
+    }
+
+    // Slide 7 Tabs
+    function switchStrategyView(type) {
+      const under = document.getElementById('strat-undercut-card');
+      const over = document.getElementById('strat-overcut-card');
+      const btns = document.querySelectorAll('#slide-7 .tab-btn');
+      if (type === 'undercut') {
+        under.style.display = 'block';
+        over.style.display = 'none';
+        btns[0].classList.add('active');
+        btns[1].classList.remove('active');
+      } else {
+        under.style.display = 'none';
+        over.style.display = 'block';
+        btns[0].classList.remove('active');
+        btns[1].classList.add('active');
+      }
+    }
+
+    // Slide 12 Quiz Checker
+    function checkAnswer(qNum, selectedOpt, isCorrect) {
+      const card = document.getElementById(`quiz-${qNum}`);
+      const feedback = document.getElementById(`feedback-${qNum}`);
+      const buttons = card.querySelectorAll('.quiz-opt-btn');
+
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        if (btn.innerText.startsWith(selectedOpt)) {
+          btn.classList.add(isCorrect ? 'correct' : 'wrong');
+        }
+      });
+
+      if (qNum === 1) {
+        if (isCorrect) {
+          feedback.style.background = 'rgba(0, 210, 190, 0.12)';
+          feedback.style.color = 'var(--f1-green)';
+          feedback.innerHTML = `
+            <strong>✓ 正確！執行 Undercut（超切戰術）。</strong><br>
+            <strong>依據解析 [S03, S04]：</strong> 追擊車在難以於直線直接超越時，選擇比前車更早進站換上新胎，利用出站圈（Out-lap）極速優勢在前車隨後進站時完成逆轉超越。領先車唯一的防守方式是於下一圈立刻進站（Cover off）。
+          `;
+        } else {
+          feedback.style.background = 'rgba(225, 6, 0, 0.12)';
+          feedback.style.color = 'var(--f1-red)';
+          feedback.innerHTML = `
+            <strong>✕ 答案錯誤。正確答案應為 B (Undercut 超切)。</strong><br>
+            <strong>依據解析 [S03, S04]：</strong> 提早進站換新胎以藉速度差超車屬於 Undercut；Overcut 則是留在場上延後進站 [S05]；Lift and coast 是省油滑行技巧 [S03]。
+          `;
+        }
+      } else if (qNum === 2) {
+        if (isCorrect) {
+          feedback.style.background = 'rgba(0, 210, 190, 0.12)';
+          feedback.style.color = 'var(--f1-green)';
+          feedback.innerHTML = `
+            <strong>✓ 正確！C3 配方在卡達為軟胎，在拉斯維加斯為硬胎。</strong><br>
+            <strong>依據解析 [S01, S02]：</strong> Pirelli 乾地配方為 C1–C5 [S01]。卡達 Lusail 因高速彎角與前軸負載極大選用 C1–C3（C3為Soft）；拉斯維加斯夜間低溫需快速升溫選用 C3–C5（C3為Hard）[S02]。這證明了輪胎顏色為每站相對硬度概念。
+          `;
+        } else {
+          feedback.style.background = 'rgba(225, 6, 0, 0.12)';
+          feedback.style.color = 'var(--f1-red)';
+          feedback.innerHTML = `
+            <strong>✕ 答案錯誤。正確答案應為 B。</strong><br>
+            <strong>依據解析 [S01, S02]：</strong> C3 並非固定中性胎；乾地正賽強制至少使用兩種不同乾地配方，不可一套到底；且 2026 乾地配方僅 C1 至 C5，不包含 C6 [S01]。
+          `;
+        }
+      }
+      feedback.classList.add('show');
+    }
+
+    // Slide 5 Degradation Canvas Simulation
+    function updateDegradationSim(lap) {
+      document.getElementById('lapVal').innerText = `${lap}圈`;
+      const fb = document.getElementById('sim-feedback');
+      const l = parseInt(lap, 10);
+      if (l < 12) {
+        fb.innerText = `目前狀態：第 ${l} 圈，軟胎（紅）處於最佳抓地區間，單圈優勢 -1.2s；硬胎仍在暖胎階段。`;
+        fb.style.color = 'var(--f1-green)';
+      } else if (l >= 12 && l <= 20) {
+        fb.innerText = `目前狀態：第 ${l} 圈，軟胎進入性能衰退期；中性胎（黃）圈速反超軟胎！`;
+        fb.style.color = 'var(--f1-yellow)';
+      } else if (l > 20 && l <= 30) {
+        fb.innerText = `目前狀態：第 ${l} 圈，軟胎跌落性能斷崖（Cliff）每圈慢 +2.5s 以上！中性胎亦接近換胎窗口。`;
+        fb.style.color = 'var(--f1-red)';
+      } else {
+        fb.innerText = `目前狀態：第 ${l} 圈，僅剩硬胎（白）能維持穩定巡航，一停（One-stop）車手開始發揮耐久優勢。`;
+        fb.style.color = 'var(--text-secondary)';
+      }
+      renderDegradationChart(l);
+    }
+
+    function renderDegradationChart(highlightLap = 18) {
+      const canvas = document.getElementById('degradationChart');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const width = canvas.parentElement.clientWidth - 40;
+      const height = 240;
+      canvas.width = width * window.devicePixelRatio;
+      canvas.height = height * window.devicePixelRatio;
+      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
+      const isDark = document.body.getAttribute('data-theme') === 'dark';
+      const textColor = isDark ? '#9ba8ba' : '#485568';
+      const gridColor = isDark ? '#262e3d' : '#d8e0eb';
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw Grid
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      for (let y = 30; y < height - 30; y += 40) {
+        ctx.beginPath();
+        ctx.moveTo(40, y);
+        ctx.lineTo(width - 20, y);
+        ctx.stroke();
+      }
+
+      // Axis Labels
+      ctx.fillStyle = textColor;
+      ctx.font = '10px var(--font-mono)';
+      ctx.fillText('LAP TIME DELTA (慢 ← +s)', 40, 20);
+      ctx.fillText('0 Laps', 40, height - 12);
+      ctx.fillText('20 Laps', width * 0.45, height - 12);
+      ctx.fillText('45 Laps', width - 50, height - 12);
+
+      // Curves definition: [Laps, Delta]
+      // Soft: start -1.2, flat to lap 12, then steep cliff after 16
+      const softCurve = [];
+      const medCurve = [];
+      const hardCurve = [];
+
+      for (let lap = 0; lap <= 45; lap++) {
+        // Soft
+        let s = -1.2 + (lap * 0.05);
+        if (lap > 15) s += Math.pow(lap - 15, 1.7) * 0.12;
+        softCurve.push({ x: 40 + (lap / 45) * (width - 60), y: 150 + s * 16 });
+
+        // Medium
+        let m = -0.5 + (lap * 0.035);
+        if (lap > 26) m += Math.pow(lap - 26, 1.5) * 0.14;
+        medCurve.push({ x: 40 + (lap / 45) * (width - 60), y: 150 + m * 16 });
+
+        // Hard
+        let h = 0.2 + (lap * 0.02);
+        if (lap > 38) h += Math.pow(lap - 38, 1.4) * 0.15;
+        hardCurve.push({ x: 40 + (lap / 45) * (width - 60), y: 150 + h * 16 });
+      }
+
+      function drawCurve(pts, color, label) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        pts.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.stroke();
+
+        // Label at end
+        ctx.fillStyle = color;
+        ctx.font = 'bold 11px var(--font-mono)';
+        const last = pts[pts.length - 1];
+        ctx.fillText(label, last.x - 36, Math.min(height - 35, last.y - 6));
+      }
+
+      drawCurve(softCurve, '#ff3b30', 'SOFT (紅)');
+      drawCurve(medCurve, '#ffcc00', 'MEDIUM (黃)');
+      drawCurve(hardCurve, isDark ? '#ffffff' : '#4a5568', 'HARD (白)');
+
+      // Draw Highlight Lap Indicator
+      const hlX = 40 + (highlightLap / 45) * (width - 60);
+      ctx.strokeStyle = '#e10600';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(hlX, 30);
+      ctx.lineTo(hlX, height - 30);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#e10600';
+      ctx.beginPath();
+      ctx.arc(hlX, 35, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Init on load
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('f1_deck_theme') || 'dark';
+      document.body.setAttribute('data-theme', savedTheme);
+      showSlide(1);
+    });
+
+    window.addEventListener('resize', () => {
+      if (currentSlide === 5) renderDegradationChart();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "tested_at": "2026-11-29T22:40:18",
+  "browser": "Google Chrome (Headless)",
+  "file_tested": "/Users/annechen/Downloads/F1-LLM-Wiki/slides/index.html",
+  "tests": [
+    {
+      "name": "Desktop Render & Screenshot (1440x900)",
+      "passed": true,
+      "screenshot_path": "/tmp/f1_slide_desktop.png",
+      "screenshot_size_bytes": 129558
+    },
+    {
+      "name": "Mobile Viewport Render & Screenshot (375x812)",
+      "passed": true,
+      "screenshot_path": "/tmp/f1_slide_mobile.png",
+      "screenshot_size_bytes": 70884
+    },
+    {
+      "name": "Headless Chrome DOM & Interactive UI Verification",
+      "passed": true,
+      "details": {
+        "exact_12_slides_rendered": true,
+        "initial_active_slide_is_1": true,
+        "canvas_degradation_chart_rendered": true,
+        "interactive_tyre_selector_rendered": true,
+        "interactive_quiz_rendered": true,
+        "table_of_contents_modal_present": true,
+        "citation_modal_present": true,
+        "progress_bar_present": true,
+        "theme_attribute_initialized": true
+      }
+    }
+  ],
+  "overall_passed": true
+}

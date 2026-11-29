@@ -1,0 +1,95 @@
+{
+  "checked_at": "2026-11-29T22:27:21",
+  "file": "slides/index.html",
+  "total_slides": 12,
+  "exact_12_slides": true,
+  "all_slides_have_citations": true,
+  "unique_sources_used": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08"
+  ],
+  "citations_by_slide": {
+    "slide_1": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S08"
+    ],
+    "slide_2": [
+      "S01",
+      "S03",
+      "S04",
+      "S05"
+    ],
+    "slide_3": [
+      "S01",
+      "S08"
+    ],
+    "slide_4": [
+      "S01",
+      "S02"
+    ],
+    "slide_5": [
+      "S03",
+      "S05"
+    ],
+    "slide_6": [
+      "S01",
+      "S04",
+      "S05"
+    ],
+    "slide_7": [
+      "S03",
+      "S04",
+      "S05"
+    ],
+    "slide_8": [
+      "S03",
+      "S05"
+    ],
+    "slide_9": [
+      "S04"
+    ],
+    "slide_10": [
+      "S03",
+      "S04",
+      "S05",
+      "S08"
+    ],
+    "slide_11": [
+      "S01",
+      "S04",
+      "S05",
+      "S06",
+      "S07"
+    ],
+    "slide_12": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08"
+    ]
+  },
+  "features_detected": {
+    "dark_light_mode_toggle": true,
+    "tyre_selector_interactive": true,
+    "degradation_canvas_chart": true,
+    "interactive_quiz": true,
+    "keyboard_navigation": true,
+    "table_of_contents_modal": true,
+    "responsive_meta_viewport": true
+  }
+}

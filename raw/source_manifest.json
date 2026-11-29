@@ -129,26 +129,36 @@
   },
   {
     "source_id": "S05",
-    "title": "F1 Glossary K–O",
+    "title": "F1 Glossary – the language of Formula 1 (K-O)",
     "publisher": "Formula 1",
     "url": "https://www.formula1.com/en/latest/article/f1-glossary-k-o.6g2hrWHA2pyxbXoe8FT9Db",
-    "published": "undated",
+    "published": "2026-02-06 (updated 2026-02-03)",
     "season": "general / 2026 terminology",
     "accessed": "2026-11-17",
-    "kind": "官方術語表",
-    "summary_zh": "涵蓋 Overcut 與 2026 Overtake Mode：Overcut 延後進站；Overtake Mode 以能量管理協助超車，不能與過往 DRS 混淆。",
+    "kind": "官方術語表 (K-O)",
+    "summary_zh": "F1 官方 K–O 術語辭典：權威定義 Overcut（延後進站翻越策略：追擊車延後進站，於前車進站後持續留在賽道建立領先秒數優勢）、Overtake Mode（2026 年新技術規則電能超車輔助，取代傳統 DRS，後車於偵測點 1 秒內可於整圈策略性釋放）、Out-lap（出站圈）、Lock-up（煞車過度導致車輪抱死冒煙削出平斑）、Laying down rubber（橡膠附著提升賽道抓地力的演化過程）、Medium Tyre（黃色中性胎長距離平衡配方）、MGU-H（2026 規則已移除）、MGU-K（2026 規則功率增強近三倍）。本來源不含 Undercut 或 VSC。",
     "terms": [
       "Overcut",
       "Overtake Mode",
-      "ERS"
+      "Out-lap",
+      "Lock-up",
+      "Laying down rubber",
+      "Medium Tyre",
+      "MGU-H (removed 2026)",
+      "MGU-K (3x power)"
     ],
     "key_points": [
-      "Overcut 指延後進站，希望在前方對手先換胎後趁空檔爭取優勢。",
-      "Overtake Mode 為 2026 年的超車輔助能量機制，與傳統 DRS 不是相同的技術。"
+      "Overcut 策略權威官方定義：追擊車手比前方對手更晚進站，利用前車換胎與暖胎空檔在場上持續推進拉開秒數差距，出站後完成超越。",
+      "Overtake Mode（超車模式）為 2026 年動力單元新增之電能輔助機制，取代傳統 DRS；1 秒以內即可於整圈策略性釋放電池電能。",
+      "Out-lap 為出站後首圈；Lock-up 為煞車抱死導致輪胎停止滾動滑動，常引發 Flat Spot 平斑。",
+      "Laying down rubber 說明輪胎脫落之細微橡膠隨賽事進行逐漸附著路面增加抓地力之賽道演化（Rubbering in）。",
+      "2026 動力單元明確移除 MGU-H，MGU-K 動能回收功率提升近三倍。",
+      "嚴格範圍查核：S05 未收錄 Undercut 或安全車管制，Overcut 概念確由官方條目明確支持。"
     ],
-    "scope_warning": "術語表只作概念整理，啟用條件與細節要以 FIA 當期文件核對。",
-    "status": "verified_source_summary_not_fulltext",
-    "content_is_fulltext": false
+    "scope_warning": "為官方概念術語辭典；Overcut 具備正式定義；Overtake Mode 具體放電曲線與賽會偵測點規則仍以 FIA 2026 Technical Regulations 為準。",
+    "status": "verified_official_article_notes",
+    "content_is_fulltext": false,
+    "local_note_path": "raw/notes/S05_research_notes.md"
   },
   {
     "source_id": "S06",
